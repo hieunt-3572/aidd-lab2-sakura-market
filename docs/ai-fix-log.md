@@ -25,4 +25,28 @@ Mọi lỗi đều được phát hiện bằng test hoặc bằng cách đọc 
 
 ## Phần tôi (PL) tự review
 
-_(Điền sau khi tự chạy thử: chỗ nào AI hiểu sai nghiệp vụ, chỗ nào tôi quyết định khác AI, và lý do.)_
+### 1. Những quyết định tôi đưa ra (AI đề xuất, tôi chọn)
+
+| Quyết định | Lý do |
+|---|---|
+| Phạm vi khoảng 25 màn hình (30/44 màn hình LAB 1), bỏ 14 màn hình như PIN, offline, thông báo, xuất kế toán | Trong 10 giờ, ưu tiên các luồng chứa bẫy nghiệp vụ (許可/承認, 参加上限, chốt ngày, 完納奨励金). Các phần bỏ ra phụ thuộc câu hỏi khách chưa trả lời (Q11, Q12, Q13) |
+| Không dùng lại bài LAB 2 của thành viên khác dù cùng đề A | Prototype phải dựng từ danh sách màn hình LAB 1 của chính tôi, và LAB 4 phải đối chiếu với schema tôi tạo |
+| Repo public lúc đầu, sau đó chuyển sang private | Lúc public, repo chỉ có dữ liệu hư cấu và đã quét để chắc không có key hay mật khẩu. Chuyển private để giới hạn người xem code; reviewer được mời làm collaborator |
+| Cho phép AI tạo mật khẩu DB ngẫu nhiên và lấy key bằng CLI | Đây là project luyện tập. Cách này còn an toàn hơn copy tay, vì key không đi qua chat |
+| Bắt buộc review độc lập trước khi public, và sửa hết lỗi review tìm ra trước khi deploy | Code động tới đăng nhập, phân quyền và migration, nếu public mà có lỗ hổng thì người lạ đọc được toàn bộ dữ liệu (lỗi số 11) |
+| Kiểm thử trên trình duyệt chạy ở localhost (trừ TC01) | Extension không nhập mật khẩu trên tên miền thật. Chạy local còn giữ dữ liệu demo trên production sạch cho reviewer |
+
+### 2. Giả định nghiệp vụ tôi chấp nhận cho prototype, cần khách xác nhận
+
+- **Q08:** bên mua gồm 仲卸, 売買参加者 và 買出人; việc 仲卸 bán lại cho 買出人 nằm ngoài hệ thống. Nếu khách trả lời khác thì bảng `participants` và luồng giao dịch phải đổi.
+- **せり chỉ cho 仲卸 và 売買参加者:** theo cách vận hành chợ bán buôn Nhật, RFP không ghi rõ. Đã chặn ở DB, gỡ bỏ dễ nếu khách muốn khác.
+- **Bảng tỷ lệ thưởng 0,2 / 0,3 / 0,5%** và hạn thanh toán 10 ngày là số giả định (Q03 chưa có trả lời).
+- **Tách lô bị lỗi giao hàng (例外) khỏi số đã giao:** cho phép giao lại. Cần khách xác nhận quy trình xử lý hàng thiếu, hỏng.
+
+### 3. Nhận xét về cách làm việc với AI
+
+- **Build xanh không có nghĩa là app chạy được.** Lỗi số 8 (không ai đăng nhập được) qua hết typecheck, lint, build và unit test; chỉ lộ ra khi chạy thử app thật. Từ đó tôi yêu cầu có smoke test chạy qua HTTP trước khi deploy.
+- **AI tự review chưa đủ.** Lỗi 10–16 (open redirect, tự đăng ký đọc được dữ liệu, tranh chấp khi 2 giao dịch cùng lúc) chỉ được tìm ra khi giao cho một agent review độc lập không biết quá trình làm. Lần sau tôi sẽ cho review độc lập ngay sau khi xong schema và phân quyền, không đợi đến cuối.
+- **Test trên trình duyệt vẫn bắt được lỗi mà test tự động bỏ sót** (lỗi số 17, hiển thị thuế). Unit test kiểm tra số tiền đúng nhưng không kiểm tra chữ hiển thị.
+- **AI hay viết test sai trước khi viết code sai** (lỗi số 9, test kỳ vọng sai cách RLS hoạt động). Khi test đỏ, phải đọc kỹ xem test sai hay code sai, không sửa test cho xanh.
+- **Giới hạn của tôi:** tôi chưa tự đọc từng dòng SQL. Độ tin cậy dựa vào 3 lớp: 19 nhóm test luật ở DB, 2 vòng review độc lập, và 10 TC trên trình duyệt. Phần tôi tự kiểm tra là luồng nghiệp vụ trên màn hình và các giả định ở mục 2.
