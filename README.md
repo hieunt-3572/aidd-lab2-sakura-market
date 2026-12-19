@@ -5,7 +5,7 @@ Prototype hệ thống quản lý giao dịch cho chợ đầu mối thủy sả
 
 - Next.js 16 (App Router) + Supabase (Auth, Postgres, RLS) + Vercel
 - Giao diện bằng tiếng Nhật (người dùng là nhân viên chợ Nhật). Tài liệu repo bằng tiếng Việt.
-- URL demo: _(điền sau khi deploy Vercel)_
+- URL demo: https://aidd-lab2-sakura-market.vercel.app
 
 ## Tài khoản demo
 
