@@ -94,3 +94,4 @@ Không có project Supabase: `npx supabase start` dựng bản cục bộ trong 
 - [Phạm vi và danh sách mock](docs/scope-and-mock-list.md)
 - [Các bảng trong database](docs/database-tables.md)
 - [Nhật ký sửa output AI](docs/ai-fix-log.md)
+- [Kịch bản kiểm thử trên trình duyệt](docs/browser-test-scenario.md)
