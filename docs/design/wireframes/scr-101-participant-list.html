@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-101 参加者一覧</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc">
+  <aside class="side" data-active="participants"></aside>
+  <div class="wrap">
+    <header class="top" data-user="中島 由紀" data-role="参加者管理（市場運営）"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-101</div><h1>参加者一覧</h1></div>
+        <div class="acts"><span class="co">⑨</span><span class="btn">CSV 出力（RPT-03）</span><span class="co">⑧</span><span class="btn pri">参加者を登録</span></div></div>
+      <div class="box">
+        <div class="g4" style="grid-template-columns:2.2fr 2fr 1.6fr 1.6fr">
+          <div class="f"><label><span class="co">①</span>区分</label>
+            <div><span class="chk on"></span>卸売業者 <span class="chk on"></span>仲卸 <span class="chk on"></span>売買参加者 <span class="chk on"></span>買出人</div></div>
+          <div class="f"><label><span class="co">②</span>状態</label>
+            <div><span class="chk on"></span>有効 <span class="chk on"></span>一時停止 <span class="chk on"></span>再審査中 <span class="chk on"></span>失効</div></div>
+          <div class="f"><label><span class="co">③</span>有効期間 終了日</label>
+            <div class="row" style="gap:4px;align-items:center"><div class="in" style="flex:1">2026-12-18</div>〜<div class="in" style="flex:1"></div></div>
+            <div><span class="chk on"></span>30日以内に失効のみ</div></div>
+          <div class="f"><label><span class="co">④</span>キーワード</label><div class="in">コード・名称・資格番号</div>
+            <div style="margin-top:4px"><span class="co">⑤</span><span class="btn pri sm">検索</span> <span class="btn sm">条件クリア</span></div></div>
+        </div>
+      </div>
+      <div class="small" style="margin-bottom:4px">12件中 1–9件を表示　<span class="muted">基準日 2026-12-18（本日の取引可否は基準日の業務日で判定）</span></div>
+      <span class="co">⑥</span>
+      <table class="t">
+        <tr><th>コード</th><th>区分</th><th>名称</th><th>参加根拠 ／ 番号</th><th>有効期間</th><th>状態</th><th>本日の取引可否</th><th>参加上限/日</th><th><span class="co">⑦</span>失効まで</th></tr>
+        <tr><td class="mono">W-01</td><td>卸売業者</td><td>桜浜水産株式会社</td><td>市場登録 市登-0012</td><td class="nw small">2020-04-01 〜 期限なし</td><td><span class="bd">有効</span></td><td>売り手</td><td class="num">—</td><td>—</td></tr>
+        <tr><td class="mono">M-01</td><td>仲卸</td><td>丸八商店</td><td><b>許可</b> 許-1101</td><td class="nw small">2024-04-01 〜 2027-03-31</td><td><span class="bd">有効</span></td><td>可</td><td class="num">—</td><td>103日</td></tr>
+        <tr><td class="mono">M-03</td><td>仲卸</td><td>魚源</td><td><b>許可</b> 許-1103</td><td class="nw small">2024-04-01 〜 2027-03-31</td><td><span class="bd solid">一時停止</span></td><td class="small">⚠ 許可が一時停止中のため取引できません</td><td class="num">—</td><td>103日</td></tr>
+        <tr class="mute"><td class="mono">M-04</td><td>仲卸</td><td>大黒屋</td><td><b>許可</b> 許-1104</td><td class="nw small">2023-12-01 〜 2026-11-30</td><td><span class="bd gray">失効</span></td><td class="small">⚠ 許可が失効しているため取引できません</td><td class="num">—</td><td>失効済</td></tr>
+        <tr><td class="mono">B-01</td><td>売買参加者</td><td>桜浜スーパー株式会社</td><td><b>承認</b> 承-2201</td><td class="nw small">2025-10-01 〜 2027-09-30</td><td><span class="bd">有効</span></td><td>可</td><td class="num">3,000,000円</td><td>286日</td></tr>
+        <tr><td class="mono">B-02</td><td>売買参加者</td><td>料亭みなと</td><td><b>承認</b> 承-2202</td><td class="nw small">2026-04-01 〜 2027-03-31</td><td><span class="bd">有効</span></td><td>可</td><td class="num">800,000円</td><td>103日</td></tr>
+        <tr><td class="mono">B-03</td><td>売買参加者</td><td>港町フーズ</td><td><b>承認</b> 承-2203</td><td class="nw small">2025-12-01 〜 2026-11-30</td><td><span class="bd dash">再審査中</span></td><td class="small">⚠ 承認が再審査中のため取引できません</td><td class="num">1,500,000円</td><td>失効済</td></tr>
+        <tr class="hl"><td class="mono">B-04</td><td>売買参加者</td><td>魚河岸フードサービス</td><td><b>承認</b> 承-2204</td><td class="nw small">2026-01-16 〜 2027-01-15</td><td><span class="bd">有効</span></td><td>可</td><td class="num">1,000,000円</td><td><b>あと28日</b></td></tr>
+        <tr><td class="mono">R-01</td><td>買出人</td><td>寿司 浜乃</td><td>取引地点登録 地-3301</td><td class="nw small">2022-06-01 〜 期限なし</td><td><span class="bd">有効</span></td><td>可</td><td class="num">—</td><td>—</td></tr>
+      </table>
+      <div class="pager"><span class="co">⑩</span>表示件数 50 ▾　＜ 1 2 ＞</div>
+      <div class="anno">許可（仲卸）と承認（売買参加者）は「参加根拠」列で別表示し、同じ値として扱わない（RFP 02-08・12-06／T2）。行クリックで SCR-102 詳細へ。</div>
+    </main>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

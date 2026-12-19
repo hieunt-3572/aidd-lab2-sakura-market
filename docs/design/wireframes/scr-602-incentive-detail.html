@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-602 奨励金明細</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc">
+  <aside class="side" data-active="incentives"></aside>
+  <div class="wrap">
+    <header class="top" data-user="石井 早苗" data-role="照合事務"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-602</div><h1>完納奨励金 明細 — B-02 料亭みなと／2026-11</h1></div>
+        <div class="acts"><span class="btn">一覧へ戻る</span><span class="btn">CSV</span></div></div>
+      <div class="banner"><span class="co">②</span><b>支払期日を過ぎた入金が1件あるため、この期間の奨励金は0円です</b>（猶予期間なし：BR-INC-01）</div>
+      <div class="row">
+        <div class="col">
+          <div class="box"><h2><span class="co">①</span>計算の内訳</h2>
+            <table class="t small">
+              <tr><th>規程版</th><td>第1版（発効 2026-04-01、起票 移行データ、承認 2026-03-20 上田 誠）</td></tr>
+              <tr><th>対象金額（税抜）</th><td>812,400円（確定取引 9件、取消・訂正申請中を除く）</td></tr>
+              <tr><th>段階料率</th><td>0.20%（段階1：0円〜999,999円）</td></tr>
+              <tr><th>税係数</th><td>110/100</td></tr>
+              <tr><th>計算式</th><td>812,400円 × 0.20% × 110/100 ＝ 1,787.28 → 円未満切捨て 1,787円</td></tr>
+              <tr><th>遅延・期日超過の未入金</th><td><b>1件</b></td></tr>
+              <tr class="hl"><th>奨励金</th><td><b>0円（遅延があるため0円）</b></td></tr>
+            </table></div>
+        </div>
+        <div class="col" style="flex:0.8">
+          <div class="box"><h2><span class="co">④</span>適用規程の根拠（FR-AUDIT-03）</h2>
+            <div class="small">取引日ごとに、その日に発効していた版を適用。期間内に版の切替なし。<br>版の切替をまたぐ期間は、取引日ごとに版を分けて表示する。<br><span class="btn sm">第1版を表示（SCR-703）</span></div></div>
+          <div class="box"><h2><span class="co">⑤</span>次期差額調整（SCR-603）</h2>
+            <div class="small">この期間の確定後に発生した差額：0円<br>確定後の訂正・入金日修正は、この画面の金額を変えず次期（2026-12）に差額行を作る。</div></div>
+        </div>
+      </div>
+      <div class="box"><h2><span class="co">③</span>対象取引と入金状況</h2>
+        <table class="t small">
+          <tr><th>取引</th><th>取引日</th><th class="num">金額（税抜）</th><th>支払期日</th><th>入金日</th><th>判定</th><th class="num">遅延日数</th></tr>
+          <tr><td class="mono">T-20261105-0033</td><td>2026-11-05</td><td class="num">124,000円</td><td>2026-11-15</td><td>2026-11-14</td><td><span class="bd">期日内</span></td><td class="num">—</td></tr>
+          <tr class="hl"><td class="mono">T-20261110-0058</td><td>2026-11-10</td><td class="num">98,500円</td><td>2026-11-20</td><td>2026-11-24</td><td><span class="bd solid">遅延</span></td><td class="num"><b>4日</b></td></tr>
+          <tr><td class="mono">T-20261113-0061</td><td>2026-11-13</td><td class="num">86,000円</td><td>2026-11-23</td><td>2026-11-20</td><td><span class="bd">期日内</span></td><td class="num">—</td></tr>
+          <tr><td class="mono">…（他 6件）</td><td></td><td class="num">503,900円</td><td></td><td></td><td><span class="bd">期日内</span></td><td class="num">—</td></tr>
+        </table>
+        <div class="hint">支払期日が休市日・祝日に当たる場合の扱い（前倒し／繰延べ／そのまま）は未確定【要確認: N-02】。本画面は「そのまま」（繰り延べない）で表示。</div></div>
+    </main>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

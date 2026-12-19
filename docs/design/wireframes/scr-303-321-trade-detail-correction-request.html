@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-303 取引詳細 ＋ SCR-321 訂正申請</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc">
+  <aside class="side" data-active="trades"></aside>
+  <div class="wrap">
+    <header class="top" data-user="佐々木 健" data-role="取引担当"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-303 / SCR-321</div><h1>相対取引 T-20261210-0099　<span class="co">①</span><span class="bd">確定</span> <span class="bd solid">業務日 締め済み</span></h1></div>
+        <div class="acts"><span class="co">⑥</span><span class="btn pri">訂正を申請（SCR-321）</span><span class="btn dis">取消</span><span class="btn">取引票 PDF</span><span class="btn">引渡しを記録</span></div></div>
+      <div class="banner"><b>業務日 2026-12-10 は締め済みです。この取引は直接変更・取消できません。</b> 修正は訂正申請で行い、承認されるまで元の値は変わりません（BR-CLOSE-01）。</div>
+      <div class="row">
+        <div class="col" style="flex:0.9">
+          <div class="box"><h2><span class="co">②</span>取引内容</h2>
+            <table class="t small">
+              <tr><th>種別／業務日</th><td>相対取引 ／ 2026-12-10（木）締め済み 12-11 08:52</td></tr>
+              <tr><th>ロット</th><td>L-20261210-002 さば（荷受 W-02 港南魚類）</td></tr>
+              <tr><th>買い手</th><td>R-02 鮮魚 たなか（買出人・取引地点登録 地-3302）</td></tr>
+              <tr><th>数量 × 単価</th><td>30kg × 1,100円</td></tr>
+              <tr><th>金額（税抜）</th><td><b>33,000円</b></td></tr>
+              <tr><th>起票／承認</th><td>佐々木 健 12-10 04:12 ／ 原田 恵 12-10 04:20</td></tr>
+              <tr><th>支払期日／入金</th><td>2026-12-17 ／ 2026-12-16 入金済（期日内）</td></tr>
+            </table></div>
+          <div class="box"><h2><span class="co">③</span>引渡し</h2><div class="small">30kg ／ 30kg 完了（1回、12-10 05:31 伊藤 涼）</div></div>
+          <div class="box"><h2><span class="co">④</span>状態履歴（FIG-012）</h2>
+            <div class="small">下書き → 確認待ち（12-10 04:12 佐々木）→ 確定（04:20 原田）→ <b>訂正申請中（申請後）</b> → 承認で 更正 → 再確定</div></div>
+          <div class="box"><h2><span class="co">⑤</span>訂正履歴</h2><div class="small muted">訂正履歴はありません</div></div>
+        </div>
+        <div class="col" style="flex:1.25">
+          <div class="box" style="border:2px solid #333"><h2>SCR-321 訂正申請</h2>
+            <div class="f"><label class="req"><span class="co">⑦</span>訂正の種類</label>
+              <div><span class="rad on"></span>数量・単価の訂正　<span class="rad"></span>取引の取消（反対仕訳）　<span class="rad"></span>買い手の訂正（取消＋再登録）</div></div>
+            <div class="g2" style="margin-top:6px">
+              <div class="f"><label class="req"><span class="co">⑧</span>訂正後の数量（kg）</label><div class="in num">28</div><div class="hint">引渡し済み 30kg を下回る場合は引渡し例外の登録が先【要確認: Q10】</div></div>
+              <div class="f"><label class="req"><span class="co">⑨</span>訂正後の単価（円/kg）</label><div class="in num">1,100</div></div>
+            </div>
+            <div class="f"><label><span class="co">⑩</span>差分プレビュー（申請時点では反映しない）</label>
+              <table class="t small"><tr><th>行</th><th class="num">数量</th><th class="num">単価</th><th class="num">金額</th></tr>
+                <tr><td>元の取引（確定）</td><td class="num">30kg</td><td class="num">1,100円</td><td class="num">33,000円</td></tr>
+                <tr><td>反対仕訳（取消行）</td><td class="num">−30kg</td><td class="num">1,100円</td><td class="num">−33,000円</td></tr>
+                <tr><td>再計上（訂正後）</td><td class="num">28kg</td><td class="num">1,100円</td><td class="num">30,800円</td></tr>
+                <tr class="hl"><td><b>差額</b></td><td class="num">−2kg</td><td></td><td class="num"><b>−2,200円</b></td></tr>
+              </table></div>
+            <div class="f" style="margin-top:6px"><label class="req"><span class="co">⑪</span>訂正理由</label><div class="in">計量票の再確認で 2kg 不足（伝票転記誤り）</div></div>
+            <div class="g2">
+              <div class="f"><label class="req"><span class="co">⑫</span>証憑</label><div class="in">計量票_20261210_002.jpg</div></div>
+              <div class="f"><label><span class="co">⑬</span>承認経路（自動決定）</label><div class="in ro">締め済み日：照合責任者 → 照合部門長（2段階・申請者を含め3人とも別人）</div><div class="hint">【要確認: Q10】未締め日は照合責任者のみ</div></div>
+            </div>
+            <div style="margin-top:6px"><span class="co">⑭</span><span class="btn pri">訂正を申請</span> <span class="btn">キャンセル</span>
+              <span class="small muted">申請後、取引は「訂正申請中」。奨励金・締め済みデータは承認まで不変</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

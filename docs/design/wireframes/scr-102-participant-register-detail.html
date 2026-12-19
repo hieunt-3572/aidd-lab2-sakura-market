@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-102 参加者登録・詳細</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc">
+  <aside class="side" data-active="participants"></aside>
+  <div class="wrap">
+    <header class="top" data-user="中島 由紀" data-role="参加者管理（市場運営）"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-102</div><h1>参加者の登録（新規）</h1></div>
+        <div class="acts"><span class="btn">一覧へ戻る</span></div></div>
+      <div class="row">
+        <div class="col" style="flex:1.35">
+          <div class="box"><h2>区分と参加根拠</h2>
+            <div class="f"><label class="req"><span class="co">①</span>区分（登録後は変更不可）</label>
+              <div><span class="rad"></span>卸売業者　<span class="rad"></span>仲卸　<span class="rad on"></span><b>売買参加者</b>　<span class="rad"></span>買出人</div></div>
+            <div class="g2" style="margin-top:8px">
+              <div class="f"><label><span class="co">④</span>参加根拠（区分から自動）</label><div class="in ro">承認（開設者による売買参加者の承認）</div></div>
+              <div class="f"><label class="req"><span class="co">⑤</span>承認番号</label><div class="in">承-2204</div><div class="hint">仲卸を選ぶと「許可番号」に変わる</div></div>
+              <div class="f"><label class="req"><span class="co">⑥</span>有効期間 開始</label><div class="in">2026-01-16</div></div>
+              <div class="f"><label class="req"><span class="co">⑦</span>有効期間 終了</label><div class="in">2027-01-15</div><div class="hint">売買参加者・仲卸は必須。卸売業者・買出人は空欄可（期限なし）</div></div>
+              <div class="f"><label class="req"><span class="co">⑧</span>参加上限（1日・円）</label><div class="in num">1,000,000</div><div class="hint">売買参加者のみ表示。単位・期間は【要確認: Q22】</div></div>
+              <div class="f"><label class="req"><span class="co">⑨</span>支払期日（取引日から何日後）</label><div class="in num">10</div></div>
+            </div>
+          </div>
+          <div class="box"><h2>基本情報・連絡先（個人情報を含む）</h2>
+            <div class="g2">
+              <div class="f"><label class="req"><span class="co">②</span>コード</label><div class="in">B-04</div></div>
+              <div class="f"><label class="req"><span class="co">③</span>名称</label><div class="in">魚河岸フードサービス</div></div>
+              <div class="f"><label><span class="co">⑩</span>担当者名</label><div class="in">松本 晴香</div></div>
+              <div class="f"><label><span class="co">⑪</span>電話番号</label><div class="in">000-0000-0024</div></div>
+              <div class="f span2"><label class="req"><span class="co">⑫</span>通知先メールアドレス</label><div class="in">keiri@uogashi-fs.example</div><div class="hint">支払期日・資格状態の通知を送信（外部参加者はログインしない：Q01 仮定）</div></div>
+            </div>
+          </div>
+          <div><span class="co">⑬</span><span class="btn pri">登録する<span class="kbd">Alt+S</span></span> <span class="btn">キャンセル</span></div>
+        </div>
+        <div class="col">
+          <div class="box"><h2>区分による表示・判定の違い（参照表）</h2>
+            <table class="t small">
+              <tr><th>区分</th><th>参加根拠</th><th>有効期限</th><th>参加上限</th><th>停止の解除</th><th>せり</th></tr>
+              <tr><td>卸売業者</td><td>市場登録</td><td>任意</td><td>—</td><td>市場運営の承認</td><td>売り手</td></tr>
+              <tr><td>仲卸</td><td><b>許可</b></td><td>必須</td><td>—</td><td>条件付き</td><td>参加可</td></tr>
+              <tr class="hl"><td>売買参加者</td><td><b>承認</b></td><td>必須</td><td>必須</td><td>再審査</td><td>参加可</td></tr>
+              <tr><td>買出人</td><td>取引地点登録</td><td>任意</td><td>—</td><td>【要確認: Q09】</td><td>不可</td></tr>
+            </table>
+            <div class="hint">出典：RFP FIG-004・B.2・TBL-ACTOR-01。許可と承認を1つの「資格」項目にまとめない（02-08）。</div>
+          </div>
+          <div class="box"><h2><span class="co">⑭</span>詳細モード（登録後）のタブ構成</h2>
+            <div class="tabs"><span class="on">基本情報</span><span>状態履歴</span><span>取引（直近）</span><span>開示等請求</span></div>
+            <div class="small">・区分・参加根拠は表示のみ。有効期間・状態は <b>SCR-103 状態変更</b> からのみ変更<br>・<span class="co">⑮</span><span class="btn sm">状態を変更（SCR-103）</span> <span class="btn sm">基本情報を編集</span><br>・本日の取引可否：<b>可</b>（基準日 2026-12-18）<br>・電話・メールは参加者管理・照合事務以外にはマスク表示（000-****-0024）</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

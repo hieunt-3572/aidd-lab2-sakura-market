@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-501 日次照合表 / SCR-502 業務日の締め</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc">
+  <aside class="side" data-active="settlement"></aside>
+  <div class="wrap">
+    <header class="top" data-user="山口 美穂" data-role="照合責任者（訂正承認・締め）"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-501 / SCR-502</div><h1>日次照合・締め — 業務日 2026-12-17（木）</h1></div>
+        <div class="acts"><span class="co">⑧</span><span class="btn">日次照合表 CSV（RPT-05）</span></div></div>
+      <div class="row small" style="margin-bottom:8px;align-items:center"><span class="co">①</span><b>業務日</b><span class="in" style="width:140px;min-height:24px;padding:2px 6px">2026-12-17</span><span class="btn sm">表示</span><span class="bd">営業中（未締め）</span><span class="muted">締めの目安：翌業務日 10:00 まで／日次帳票バッチは 11:00 までに完了</span></div>
+      <div class="row">
+        <div class="col">
+          <div class="box"><h2><span class="co">②</span>集計（取消を除く）</h2>
+            <table class="t small"><tr><th>区分</th><th class="num">件数</th><th class="num">数量</th><th class="num">金額（税抜）</th></tr>
+              <tr><td>相対取引</td><td class="num">231件</td><td class="num">12,480kg</td><td class="num">9,104,600円</td></tr>
+              <tr><td>せり</td><td class="num">26件</td><td class="num">1,310kg</td><td class="num">1,012,300円</td></tr>
+              <tr><td>取消</td><td class="num">4件</td><td class="num">（210kg）</td><td class="num">（188,000円）</td></tr>
+              <tr class="hl"><td><b>合計</b></td><td class="num">257件</td><td class="num">13,790kg</td><td class="num"><b>10,116,900円</b></td></tr>
+              <tr><td>引渡し 完了／例外／保留</td><td class="num" colspan="3">13,747kg ／ 8kg ／ 0kg（差異 35kg）</td></tr>
+            </table></div>
+        </div>
+        <div class="col">
+          <div class="box"><h2><span class="co">③</span>締め前チェック</h2>
+            <table class="t small"><tr><th>項目</th><th>結果</th><th>扱い</th></tr>
+              <tr><td>確認待ちの取引</td><td class="nw">✔ 0件</td><td>1件以上で締め不可</td></tr>
+              <tr><td>端末の未送信データ（この業務日）</td><td class="nw">✔ 0件</td><td>1件以上で締め不可</td></tr>
+              <tr><td>同期データの競合（SCR-A07）</td><td class="nw">✔ 0件</td><td>1件以上で締め不可</td></tr>
+              <tr class="hl"><td>取引数量と引渡しの差異</td><td class="nw"><b>⚠ 2件</b></td><td>警告。差異メモ入力で締め可</td></tr>
+              <tr><td>訂正申請中</td><td class="nw">1件</td><td>締め可（締め後も申請で処理）</td></tr>
+            </table></div>
+        </div>
+      </div>
+      <div class="box"><h2><span class="co">④</span>取引数量と引渡しの照合（差異のある取引）</h2>
+        <table class="t small"><tr><th>取引</th><th>買い手</th><th class="num">取引数量</th><th class="num">引渡し完了</th><th class="num">例外</th><th class="num">保留</th><th class="num">差異</th><th>差異メモ（締め時に必須）</th></tr>
+          <tr><td class="mono">T-20261217-0164</td><td>B-01 桜浜スーパー</td><td class="num">80kg</td><td class="num">72kg</td><td class="num">8kg 破損</td><td class="num">—</td><td class="num"><b>8kg</b></td><td><div class="in" style="min-height:22px;padding:1px 6px">破損分は再引渡し待ち（12-18 予定）</div></td></tr>
+          <tr><td class="mono">T-20261217-0201</td><td>R-02 鮮魚 たなか</td><td class="num">45kg</td><td class="num">18kg</td><td class="num">—</td><td class="num">—</td><td class="num"><b>27kg</b></td><td><div class="in err" style="min-height:22px;padding:1px 6px"></div><div class="errt">差異の理由を入力してください</div></td></tr>
+        </table></div>
+      <div class="row">
+        <div class="col"><div class="box" style="border:2px solid #333"><h2><span class="co">⑤</span>締め処理（SCR-502）</h2>
+          <div class="small">締めた後は、この業務日の取引・ロット・引渡しを直接変更できません。以後の修正は訂正申請と承認で行います。</div>
+          <div style="margin-top:6px"><span class="btn dng">2026-12-17 を締める</span>
+          <span class="small muted">確認ダイアログ：「2026-12-17 を締めます。締め後は直接変更できません。よろしいですか？」</span></div></div></div>
+        <div class="col"><div class="box"><h2><span class="co">⑥</span>締め済み日の締め解除（承認制）</h2>
+          <div class="small">2026-12-16 締め済み（12-17 08:41 山口 美穂）</div>
+          <div class="row" style="margin-top:4px;align-items:center"><div class="in" style="flex:1;min-height:24px;padding:2px 6px">解除理由（必須）</div><span class="btn sm">締め解除を申請</span></div>
+          <div class="hint">申請者以外の照合部門長が承認すると解除。解除中の変更も監査ログに記録【要確認: Q10】</div></div></div>
+      </div>
+      <div class="small"><span class="co">⑦</span>最近の業務日：12-17 営業中 ／ 12-16 締め済み ／ 12-15 締め済み ／ 12-14 締め済み ／ 12-12 締め済み（12-13 は休市）</div>
+    </main>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

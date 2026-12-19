@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-A02 役割・権限設定</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc">
+  <aside class="side" data-active="users"></aside>
+  <div class="wrap">
+    <header class="top" data-user="藤井 隆" data-role="システム管理者"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-A02</div><h1>役割・権限設定</h1></div><div class="acts"><span class="btn">ユーザー一覧（SCR-A01）</span></div></div>
+      <div class="row">
+        <div class="col" style="flex:0.75">
+          <div class="box"><h2><span class="co">①</span>ユーザー</h2>
+            <div class="in" style="margin-bottom:6px">氏名・メールで検索</div>
+            <table class="t small"><tr><th>氏名</th><th>状態</th></tr>
+              <tr><td>原田 恵</td><td>有効</td></tr>
+              <tr class="hl"><td><b>佐々木 健</b></td><td>有効</td></tr>
+              <tr><td>山口 美穂</td><td>有効</td></tr>
+              <tr><td>石井 早苗</td><td>有効</td></tr>
+              <tr class="mute"><td>旧 担当者A</td><td>停止</td></tr></table></div>
+        </div>
+        <div class="col" style="flex:1.6">
+          <div class="box"><h2><span class="co">②</span>佐々木 健（sasaki.k@sakura-ichiba.example）の役割</h2>
+            <div class="g3 small">
+              <div><span class="chk"></span>システム管理者 <span class="bd">MFA</span></div><div><span class="chk"></span>参加者管理（市場運営） <span class="bd">MFA</span></div><div><span class="chk"></span>受付担当</div>
+              <div><span class="chk"></span>評価担当</div><div><span class="chk on"></span><b>取引担当</b></div><div><span class="chk on"></span><b>取引責任者（承認）</b> <span class="bd">MFA</span></div>
+              <div><span class="chk"></span>配送担当</div><div><span class="chk on"></span><b>照合事務</b></div><div><span class="chk"></span>照合責任者（訂正承認・締め） <span class="bd">MFA</span></div>
+              <div><span class="chk"></span>照合部門長（2段目・締め解除） <span class="bd">MFA</span></div><div><span class="chk"></span>ルール管理者 <span class="bd">MFA</span></div><div><span class="chk"></span>規程承認者 <span class="bd">MFA</span></div>
+              <div><span class="chk"></span>内部監査（参照のみ） <span class="bd">MFA</span></div>
+            </div>
+            <div class="banner" style="margin-top:8px"><span class="co">③</span><b>職務分離の注意：取引担当と取引責任者（承認）を同時に付与します</b><div class="small">付与はできますが、本人が起票した取引は承認できません（システムで制御）。付与理由を記録してください。</div></div>
+            <div class="small"><span class="co">④</span>付与後は MFA 登録が必要（次回ログイン時に設定を案内）【要確認: Q13】</div>
+            <div class="f" style="margin-top:6px"><label class="req"><span class="co">⑤</span>変更理由</label><div class="in">早朝帯の承認者不足のため 12/21 から兼務</div></div>
+            <div style="margin-top:6px"><span class="co">⑥</span><span class="btn pri">保存</span> <span class="btn">元に戻す</span> <span class="small muted">保存時に管理者本人の MFA 再確認。自分自身のシステム管理者権限は外せない</span></div></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col"><div class="box"><h2><span class="co">⑦</span>変更履歴（このユーザー）</h2>
+          <table class="t small"><tr><th>日時</th><th>変更前</th><th>変更後</th><th>実行者</th><th>理由</th></tr>
+            <tr><td class="nw">2026-10-01 09:00</td><td>取引担当</td><td>取引担当・照合事務</td><td>藤井 隆</td><td>照合事務の応援</td></tr></table></div></div>
+        <div class="col"><div class="box"><h2><span class="co">⑧</span>役割 × 主な操作（参照）</h2>
+          <table class="t small"><tr><th>操作</th><th>許可される役割</th><th>同一人物の制限</th></tr>
+            <tr><td>取引の起票／承認</td><td>取引担当／取引責任者</td><td>起票者 ≠ 承認者</td></tr>
+            <tr><td>訂正の申請／承認</td><td>取引・配送担当／照合責任者→照合部門長（締め済み日）</td><td>3人とも別人</td></tr>
+            <tr><td>規程の起票／承認</td><td>ルール管理者／規程承認者</td><td>起票者 ≠ 承認者</td></tr>
+            <tr><td class="nw">締め／解除の承認</td><td>照合責任者／照合部門長</td><td>申請者 ≠ 承認者</td></tr>
+            <tr><td class="nw">管理者権限の付与</td><td>システム管理者／別のシステム管理者</td><td>付与者 ≠ 承認者</td></tr></table></div></div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

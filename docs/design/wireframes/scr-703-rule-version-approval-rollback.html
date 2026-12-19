@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-703 規程版の承認・ロールバック</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc">
+  <aside class="side" data-active="rules"></aside>
+  <div class="wrap">
+    <header class="top" data-user="上田 誠" data-role="照合部門長（規程承認）"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-703</div><h1>規程 第3版　<span class="bd dash">承認待ち</span></h1></div><div class="acts"><span class="btn">一覧へ戻る</span></div></div>
+      <div class="row">
+        <div class="col">
+          <div class="box"><h2><span class="co">①</span>版の情報</h2>
+            <table class="t small">
+              <tr><th>発効日</th><td>2027-04-01（承認後に「発効待ち」）</td></tr>
+              <tr><th>税係数</th><td>110/100（固定）</td></tr>
+              <tr><th>起票</th><td>小池 純（ルール管理者）2026-12-17 14:05</td></tr>
+              <tr><th>改定理由</th><td>2027年度 料率改定（第2版の差戻し後に再起票）</td></tr>
+              <tr><th>根拠資料</th><td>市場取引委員会 議事録_20261215.pdf</td></tr>
+            </table></div>
+          <div class="box"><h2><span class="co">②</span>現行版との比較</h2>
+            <table class="t small"><tr><th>段階</th><th class="num">下限金額</th><th class="num">現行 第1版</th><th class="num">本版 第3版</th><th class="num">差</th></tr>
+              <tr><td>1</td><td class="num">0円</td><td class="num">0.20%</td><td class="num">0.25%</td><td class="num">+0.05pt</td></tr>
+              <tr><td>2</td><td class="num">1,000,000円</td><td class="num">0.30%</td><td class="num">0.35%</td><td class="num">+0.05pt</td></tr>
+              <tr><td>3</td><td class="num">5,000,000円</td><td class="num">0.50%</td><td class="num">0.55%</td><td class="num">+0.05pt</td></tr></table></div>
+          <div class="box"><h2><span class="co">③</span>影響の試算（参考：2026-11 の実績に本版を当てた場合）</h2>
+            <div class="small">奨励金合計 61,583円 → <b>69,715円（+8,132円）</b>。対象 6名、0円（遅延）1名は変わらず。<br>試算のみで、確定済みの期間の結果は変えない。</div></div>
+        </div>
+        <div class="col">
+          <div class="box" style="border:2px solid #333"><h2>承認（照合部門長）</h2>
+            <div class="small">起票者本人は承認できません。承認時に再度の本人確認（MFA）を求めます。</div>
+            <div class="f" style="margin-top:6px"><label>承認コメント／差戻し理由（差戻し時は必須）</label><div class="in">委員会決定どおり</div></div>
+            <div style="margin-top:6px"><span class="co">④</span><span class="btn pri">承認する</span> <span class="co">⑤</span><span class="btn dng">差戻し</span></div>
+            <div class="hint">発効日が承認日の翌日以降でない場合：「適用開始日は明日以降にしてください（確定済みデータを遡って変えないため）」</div></div>
+          <div class="box"><h2><span class="co">⑥</span>ロールバック（発効中・発効待ちの版に対して）</h2>
+            <div class="small">この版は承認待ちのためロールバック対象外。<br>発効中の版を戻す場合：「直前の版と同じ値の新しい版」を発効日（翌日以降）付きで起票し、通常の承認を経る。<b>過去の奨励金・確定済み期間は再計算しない。</b></div>
+            <div style="margin-top:6px"><span class="btn dis">前の版の値で新しい版を起票</span></div></div>
+          <div class="box"><h2><span class="co">⑦</span>この版の操作履歴</h2>
+            <table class="t small"><tr><th>日時</th><th>操作</th><th>実行者</th></tr>
+              <tr><td>12-17 14:05</td><td>起票（承認待ちへ）</td><td>小池 純</td></tr>
+              <tr><td>12-17 14:02</td><td>第2版の値を複写して作成</td><td>小池 純</td></tr></table></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

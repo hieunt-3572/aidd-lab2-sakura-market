@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-003 ホーム</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc">
+  <aside class="side" data-active="home"></aside>
+  <div class="wrap">
+    <header class="top" data-user="佐々木 健" data-role="取引担当・照合事務"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-003</div><h1>ホーム — 業務日 2026-12-18（金）</h1></div>
+        <div class="acts"><span class="co">⑥</span><span class="btn pri">相対取引を登録<span class="kbd">Alt+N</span></span><span class="btn">せり結果を記録</span><span class="btn">ロット受付</span></div></div>
+      <div class="row small" style="margin-bottom:8px;align-items:center">
+        <span class="co">①</span><b>業務日</b><span class="in" style="width:150px;min-height:24px;padding:2px 6px">2026-12-18</span><span class="btn sm">表示</span>
+        <span class="bd">営業中</span><span class="muted">業務日は 02:00 JST 切替【要確認: Q15】。運用時間帯 02:00–10:00</span>
+      </div>
+      <div class="small muted" style="margin-bottom:4px"><span class="co">②</span>当日の状況（タイルをクリックで一覧へ。ロールにより表示タイルが変わる）</div>
+      <div class="g3" style="margin-bottom:10px">
+        <div class="tile"><div class="lb">相対取引 金額（取消を除く）</div><div class="v">8,742,300円</div><div class="small">212件</div></div>
+        <div class="tile"><div class="lb">せり 金額</div><div class="v">968,500円</div><div class="small">24件</div></div>
+        <div class="tile"><div class="lb">受付ロット / 残数量あり</div><div class="v">41 / 17件</div><div class="small">未評価 3件</div></div>
+        <div class="tile" style="border:2px solid #000"><div class="lb">承認待ちの取引</div><div class="v">6件</div><div class="small">最古 07:58 起票（1時間44分経過）</div></div>
+        <div class="tile"><div class="lb">承認待ちの訂正</div><div class="v">2件</div><div class="small">うち締め済み日 1件</div></div>
+        <div class="tile" style="border:2px solid #000"><div class="lb">保留・例外の引渡し</div><div class="v">3件</div><div class="small">資格失効による保留 1件</div></div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <div class="box"><h2><span class="co">③</span>要対応（自分のロールに関係するもの）</h2>
+            <table class="t"><tr><th>種別</th><th>内容</th><th>期限・経過</th></tr>
+              <tr class="hl"><td>締め</td><td>2026-12-17 は未締め（確認待ち 0件・差異 2件）</td><td class="nw">10:00 までに締め</td></tr>
+              <tr><td class="nw">参加者</td><td>B-04 魚河岸フードサービス の承認が 28日後に失効</td><td class="nw">2027-01-15 失効</td></tr>
+              <tr><td class="nw">引渡し</td><td>T-20261218-0031 の引渡し残 60kg（滞留 3時間）</td><td class="nw">06:40 から</td></tr>
+            </table></div>
+        </div>
+        <div class="col">
+          <div class="box"><h2><span class="co">④</span>通知（最新5件）</h2>
+            <table class="t"><tr><th class="nw">時刻</th><th>内容</th></tr>
+              <tr><td class="nw">09:31</td><td>訂正申請 C-0011 が承認されました（T-20261209-0017）</td></tr>
+              <tr><td class="nw">08:12</td><td>M-03 魚源 の許可が一時停止に変更されました</td></tr>
+              <tr><td class="nw">07:05</td><td>TAB-DOCK-03 の未送信データ 2件を同期しました</td></tr>
+            </table>
+            <div class="pager">すべての通知（SCR-004）→</div></div>
+        </div>
+      </div>
+      <div class="box"><h2><span class="co">⑤</span>オフライン端末の同期状況（受付・配送責任者のみ表示）</h2>
+        <span class="bd">TAB-DOCK-01 同期済</span> <span class="bd">TAB-DOCK-02 同期済</span> <span class="bd solid">TAB-DOCK-03 未送信 2件（最終通信 09:38）</span> <span class="bd dash">競合 0件 → SCR-A07</span></div>
+    </main>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

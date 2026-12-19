@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-103 参加資格の状態変更</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc stage">
+  <aside class="side" data-active="participants"></aside>
+  <div class="wrap">
+    <header class="top" data-user="中島 由紀" data-role="参加者管理（市場運営）"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-102（背景）</div><h1>魚源（M-03）— 仲卸</h1></div></div>
+      <div class="box" style="height:300px"><h2>基本情報</h2><div class="small muted">（SCR-102 詳細モード。ダイアログ表示中は操作不可）</div></div>
+      <div class="box" style="height:420px"><h2>状態履歴</h2></div>
+    </main>
+  </div>
+  <div class="ov"></div>
+  <div class="dlg" style="left:250px;top:40px;width:980px">
+    <div class="row" style="justify-content:space-between"><h3><span class="mono small muted">SCR-103</span>　参加資格の状態変更 — 魚源（M-03・仲卸）</h3><span>✕</span></div>
+    <div class="row" style="gap:16px">
+      <div class="col" style="flex:1.3">
+        <div class="f"><label><span class="co">①</span>現在の状態</label>
+          <div class="in ro">許可 許-1103 ／ 有効期間 2024-04-01〜2027-03-31 ／ <b>一時停止</b>（2026-12-18 08:12〜、理由：計量器の検定切れ（是正まで一時停止））</div></div>
+        <div class="f" style="margin-top:8px"><label class="req"><span class="co">②</span>操作（現在の状態と区分で選択肢が変わる）</label>
+          <div><span class="rad on"></span><b>停止を解除して有効に戻す</b>　<span class="rad"></span>失効させる　<span class="rad dis"></span><span class="muted">有効期間を更新（有効時のみ）</span></div></div>
+        <div class="f" style="margin-top:8px"><label class="req"><span class="co">③</span>解除条件の確認（仲卸＝条件付き解除）</label>
+          <div><span class="chk on"></span>停止理由（計量器の検定切れ）の是正を確認した（検定証明書）</div>
+          <div><span class="chk on"></span>開設者（市場運営）の解除決定がある　決定日 <span class="in" style="display:inline-block;min-height:22px;padding:1px 6px">2026-12-18</span></div>
+          <div class="hint">条件の項目は区分ごとにマスタで定義。条件の正式な内容は【要確認: Q09】</div></div>
+        <div class="g2" style="margin-top:8px">
+          <div class="f"><label class="req"><span class="co">④</span>発効日時</label><div class="in">2026-12-18 10:00</div><div class="hint">現在以降のみ（過去に遡らない）</div></div>
+          <div class="f"><label><span class="co">⑤</span>停止期間 終了予定（一時停止時のみ）</label><div class="in ro">—</div></div>
+          <div class="f"><label><span class="co">⑥</span>新しい有効期間 終了（更新・再審査承認時）</label><div class="in ro">—</div></div>
+          <div class="f"><label><span class="co">⑧</span>根拠書類</label><div class="in">検定証明書_魚源_20261218.pdf（1.2MB）</div><div class="hint">PDF/JPG/PNG、1ファイル3MB以下</div></div>
+        </div>
+        <div class="f"><label class="req"><span class="co">⑦</span>理由（監査ログ・履歴に残る）</label><div class="in">検定証明書を確認、開設者決定（12/18）により停止解除</div></div>
+      </div>
+      <div class="col">
+        <div class="box"><h2><span class="co">⑨</span>影響のプレビュー</h2>
+          <div class="small">・保留中の引渡し <b>1件</b>（T-20261218-0098 60kg）が解除可能になります → SCR-403<br>・本日以降の確定待ち取引：0件<br>・解除後の本日の取引可否：<b>可</b></div></div>
+        <div class="box"><h2>状態遷移（FIG-010）と区分別の解除</h2>
+          <table class="t small">
+            <tr><th>現在</th><th>可能な操作</th></tr>
+            <tr><td>有効</td><td>一時停止／失効／有効期間の更新</td></tr>
+            <tr class="hl"><td>一時停止</td><td>解除（卸売＝承認、仲卸＝条件付き、売買参加者＝再審査へ）／失効</td></tr>
+            <tr><td>失効</td><td>再審査開始（申請受付）</td></tr>
+            <tr><td>再審査中</td><td>承認して有効化（新しい有効期間必須）／不承認（失効のまま）</td></tr>
+          </table></div>
+      </div>
+    </div>
+    <div style="margin-top:6px"><span class="co">⑩</span><span class="btn pri">変更して履歴に記録</span> <span class="co">⑪</span><span class="btn">キャンセル</span>
+      <span class="small muted" style="margin-left:10px">実行前に確認ダイアログ：「魚源 の状態を 一時停止 → 有効 に変更します。よろしいですか？」</span></div>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

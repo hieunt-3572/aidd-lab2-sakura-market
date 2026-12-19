@@ -1,0 +1,113 @@
+/* 桜水産市場 取引管理 — 詳細ワイヤーフレーム共通スタイル（グレースケール。注記マーカーのみ色付き） */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; font-size: 13px; color: #222; background: #fff; }
+b, strong { font-weight: bold; }
+
+/* ---- PC (1280px) ---- */
+.pc { width: 1280px; min-height: 900px; display: grid; grid-template-columns: 196px 1fr; }
+.side { background: #efefef; border-right: 1px solid #999; padding: 10px 8px; }
+.side .brand { font-weight: bold; font-size: 14px; }
+.side .sub { font-size: 11px; color: #777; margin-bottom: 8px; }
+.side .grp { color: #777; font-size: 11px; margin: 10px 0 2px 4px; }
+.side a { display: block; padding: 4px 6px; color: #333; text-decoration: none; }
+.side a.on { background: #cfcfcf; font-weight: bold; }
+.side a.off { color: #aaa; }
+.wrap { display: flex; flex-direction: column; min-width: 0; }
+.top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #999; padding: 6px 14px; background: #f7f7f7; font-size: 12px; gap: 10px; }
+.top .grpx { display: flex; gap: 12px; align-items: center; }
+.main { padding: 12px 18px; }
+
+/* ---- page header ---- */
+.ph { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #444; padding-bottom: 6px; margin-bottom: 10px; gap: 10px; }
+.ph .id { font: 11px monospace; color: #666; }
+.ph h1 { font-size: 18px; margin: 0; }
+.ph .acts { display: flex; gap: 6px; }
+
+/* ---- blocks ---- */
+.box { border: 1px solid #888; background: #fff; padding: 10px; margin-bottom: 10px; }
+.box h2 { font-size: 13px; margin: 0 0 8px; border-bottom: 1px dashed #aaa; padding-bottom: 4px; }
+.row { display: flex; gap: 10px; align-items: flex-start; }
+.col { flex: 1; min-width: 0; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px 14px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 14px; }
+.span2 { grid-column: span 2; }
+.span3 { grid-column: span 3; }
+.f label { display: block; font-weight: bold; font-size: 12px; margin-bottom: 2px; }
+.req::after { content: " ＊"; font-weight: normal; }
+.in { border: 1px solid #666; background: #fff; padding: 5px 7px; min-height: 28px; }
+.in.sel::after { content: " ▾"; float: right; color: #555; }
+.in.ro { background: #e9e9e9; border-color: #aaa; color: #555; }
+.in.err { border: 2px solid #000; }
+.hint { font-size: 11px; color: #555; margin-top: 2px; }
+.errt { font-size: 12px; font-weight: bold; margin-top: 2px; }
+.errt::before { content: "⚠ "; }
+.chk { display: inline-block; width: 13px; height: 13px; border: 1px solid #444; vertical-align: -2px; margin-right: 3px; }
+.chk.on { background: #444; }
+.rad { display: inline-block; width: 13px; height: 13px; border: 1px solid #444; border-radius: 50%; vertical-align: -2px; margin-right: 3px; }
+.rad.on { background: radial-gradient(#333 45%, #fff 50%); }
+
+/* ---- buttons ---- */
+.btn { display: inline-block; border: 1px solid #333; padding: 5px 12px; background: #fff; border-radius: 3px; white-space: nowrap; }
+.btn.pri { background: #333; color: #fff; }
+.btn.dng { border: 2px solid #000; font-weight: bold; }
+.btn.dis { border-color: #bbb; color: #aaa; background: #f3f3f3; }
+.btn.sm { padding: 2px 8px; font-size: 12px; }
+.kbd { font: 10px monospace; border: 1px solid #999; border-radius: 2px; padding: 0 3px; color: #555; margin-left: 4px; }
+
+/* ---- tables ---- */
+table.t { border-collapse: collapse; width: 100%; }
+.t th { background: #e3e3e3; border: 1px solid #999; padding: 4px 6px; text-align: left; font-size: 12px; white-space: nowrap; }
+.t td { border: 1px solid #bbb; padding: 4px 6px; vertical-align: top; }
+.t tr.hl td { background: #ededed; }
+.t tr.mute td { color: #999; }
+.num { text-align: right; white-space: nowrap; }
+.mono { font-family: monospace; }
+.nw { white-space: nowrap; }
+.small { font-size: 11px; }
+.muted { color: #777; }
+
+/* ---- badges / banners ---- */
+.bd { display: inline-block; border: 1px solid #555; border-radius: 3px; padding: 0 5px; font-size: 11px; white-space: nowrap; background: #fff; }
+.bd.solid { background: #444; color: #fff; }
+.bd.dash { border-style: dashed; }
+.bd.gray { background: #ddd; border-color: #999; }
+.banner { border: 2px solid #000; padding: 7px 10px; background: #f0f0f0; margin-bottom: 10px; }
+.banner.info { border: 1px solid #777; background: #f7f7f7; }
+.banner b::before { content: "⚠ "; }
+.tile { border: 1px solid #888; padding: 8px 10px; }
+.tile .lb { font-size: 11px; color: #555; }
+.tile .v { font-size: 22px; font-weight: bold; }
+.tabs { display: flex; gap: 0; border-bottom: 1px solid #888; margin-bottom: 8px; }
+.tabs span { padding: 4px 12px; border: 1px solid #aaa; border-bottom: none; background: #eee; margin-right: 2px; }
+.tabs span.on { background: #fff; font-weight: bold; border-color: #888; }
+.pager { text-align: right; font-size: 12px; margin-top: 6px; }
+
+/* ---- annotation (only coloured element) ---- */
+.co { color: #d6006b; font-weight: bold; font-size: 15px; margin-right: 2px; }
+.anno { border: 1px dashed #d6006b; color: #a00052; font-size: 11px; padding: 4px 6px; background: #fff4f9; margin: 6px 0; }
+
+/* ---- dialog ---- */
+.stage { position: relative; }
+.ov { position: absolute; inset: 0; background: rgba(0, 0, 0, .35); }
+.dlg { position: absolute; background: #fff; border: 2px solid #333; padding: 14px; box-shadow: 4px 4px 0 #999; }
+.dlg h3 { margin: 0 0 8px; font-size: 15px; }
+
+/* ---- tablet (1024x768, gloves: targets ≥ 56px) ---- */
+.tb { width: 1024px; height: 768px; display: flex; flex-direction: column; overflow: hidden; font-size: 16px; }
+.tbar { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border-bottom: 2px solid #333; background: #e8e8e8; }
+.tbar .ttl { font-size: 18px; font-weight: bold; }
+.tbar .st { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.tmain { flex: 1; padding: 12px 16px; overflow: hidden; }
+.tfoot { height: 84px; display: flex; gap: 12px; align-items: center; padding: 0 16px; border-top: 2px solid #333; background: #f3f3f3; }
+.tb .in { min-height: 56px; font-size: 20px; padding: 12px; }
+.tb .f label { font-size: 15px; }
+.tb .btn { min-height: 56px; font-size: 18px; padding: 14px 22px; }
+.tb .btn.xl { min-width: 220px; text-align: center; font-size: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-width: 96px; min-height: 56px; border: 1px solid #333; display: flex; align-items: center; justify-content: center; font-size: 17px; padding: 0 12px; background: #fff; }
+.chip.on { background: #333; color: #fff; font-weight: bold; }
+.pad { display: grid; grid-template-columns: repeat(3, 76px); gap: 8px; }
+.pad span { height: 60px; border: 1px solid #333; display: flex; align-items: center; justify-content: center; font-size: 22px; background: #fff; }
+.net { border: 2px solid #000; padding: 4px 10px; font-weight: bold; background: #fff; }
+.net.ok { border: 1px solid #555; font-weight: normal; }

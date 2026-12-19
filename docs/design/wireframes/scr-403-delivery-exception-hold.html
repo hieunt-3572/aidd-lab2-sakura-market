@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-403 引渡し例外・保留</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc">
+  <aside class="side" data-active="holds"></aside>
+  <div class="wrap">
+    <header class="top" data-user="中島 由紀" data-role="参加者管理（市場運営）" data-now="2026-12-18 10:05 JST"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-403</div><h1>引渡し例外・保留</h1></div></div>
+      <div class="tabs"><span class="co">①</span><span class="on">保留（2）</span><span>例外・確認待ち（2）</span><span>解決済み</span></div>
+      <div class="row small" style="margin-bottom:6px;align-items:center"><span class="co">②</span>業務日 <span class="in" style="min-height:22px;padding:1px 6px">2026-12-01</span>〜<span class="in" style="min-height:22px;padding:1px 6px">2026-12-18</span> 買い手 <span class="in sel" style="min-height:22px;padding:1px 6px;width:160px">すべて</span><span class="btn sm">絞り込み</span></div>
+      <div class="small muted" style="margin-bottom:4px">取引確定後に買い手の許可・承認が停止・失効した場合、引渡しは保留になります（FIG-014）。資格が回復するまで解除できません。</div>
+      <span class="co">③</span>
+      <table class="t small">
+        <tr><th>取引</th><th>買い手</th><th class="num">数量</th><th>保留理由</th><th>保留日時</th><th>現在の資格</th><th>経過</th><th>操作</th></tr>
+        <tr class="hl"><td class="mono">T-20261218-0098</td><td>M-03 魚源（仲卸・許可）</td><td class="num">60kg</td><td>引渡し時の資格確認: 許可が一時停止中のため取引できません</td><td class="nw">12-18 09:44</td><td><b>回復済み</b>（10:00 停止解除）</td><td>21分</td><td><span class="btn sm pri">解除…</span></td></tr>
+        <tr><td class="mono">T-20261216-0077</td><td>B-03 港町フーズ（売買参加者・承認）</td><td class="num">25kg</td><td>引渡し時の資格確認: 承認が再審査中のため取引できません</td><td class="nw">12-16 05:02</td><td>⚠ 承認が再審査中のため取引できません</td><td>2日5時間</td><td><span class="btn sm dis">解除</span> <span class="btn sm">訂正申請へ</span></td></tr>
+      </table>
+      <div class="row" style="margin-top:10px">
+        <div class="col">
+          <div class="box"><h2><span class="co">④</span>例外・確認待ち（配送責任者・照合事務が確認）</h2>
+            <table class="t small"><tr><th>取引</th><th>種類</th><th class="num">数量</th><th>メモ</th><th>記録</th><th>処理</th></tr>
+              <tr><td class="mono">T-20261218-0031</td><td>不足</td><td class="num">5kg</td><td>箱1つ未着</td><td>06:40 木村</td><td><span class="btn sm">確認</span></td></tr>
+              <tr><td class="mono">T-20261217-0164</td><td>破損</td><td class="num">8kg</td><td>発泡箱破損、氷解け</td><td>12-17 05:12 伊藤</td><td><span class="btn sm">確認</span></td></tr>
+            </table>
+            <div class="small" style="margin-top:4px"><span class="co">⑤</span>確認時の処理：<span class="rad on"></span>再引渡し待ち（残数量に戻す）<span class="rad"></span>数量訂正を申請（SCR-321）<span class="rad"></span>一部取消を申請</div></div>
+        </div>
+        <div class="col">
+          <div class="box" style="border:2px solid #333"><h2>保留の解除 — T-20261218-0098</h2>
+            <div class="small">買い手 M-03 魚源：許可 有効（10:00 停止解除、理由：検定証明書確認）<br>解除すると 60kg を「引渡し完了」として記録します。</div>
+            <div class="f" style="margin-top:6px"><label class="req"><span class="co">⑥</span>解除理由</label><div class="in">停止解除を確認、10:20 に引渡し実施</div></div>
+            <div style="margin-top:6px"><span class="btn pri">解除して引渡し完了</span> <span class="co">⑦</span><span class="btn">保留のまま閉じる</span></div>
+            <div class="hint">解除権限者は参加者管理（市場運営）【要確認: Q05】。サーバーで資格を再判定し、NG なら「買い手の資格が回復していないため解除できません（…）」</div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

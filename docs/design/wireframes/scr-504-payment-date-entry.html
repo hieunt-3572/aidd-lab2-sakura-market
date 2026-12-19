@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-504 入金日登録</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc">
+  <aside class="side" data-active="payments"></aside>
+  <div class="wrap">
+    <header class="top" data-user="石井 早苗" data-role="照合事務"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-504</div><h1>入金日の登録 — 2026-12</h1></div>
+        <div class="acts"><span class="co">③</span><span class="btn">定型 CSV を取り込む</span></div></div>
+      <div class="box"><div class="row" style="align-items:flex-end">
+        <div class="f" style="width:140px"><label><span class="co">①</span>取引月</label><div class="in">2026-12</div></div>
+        <div class="f"><label><span class="co">②</span>絞り込み</label><div><span class="chk on"></span>未入金のみ <span class="chk"></span>期日超過のみ　買い手 <span class="in sel" style="display:inline-block;width:180px;min-height:24px;padding:2px 6px">すべて</span></div></div>
+        <span class="btn sm">表示</span></div></div>
+      <div class="banner info small">支払期日＝取引日＋参加者ごとの支払日数。期日を1日でも過ぎた入金は遅延となり、その期間の完納奨励金は0円になります（猶予期間なし：BR-INC-01）。入金日は実際に入金を確認した日（JST）。</div>
+      <span class="co">④</span>
+      <table class="t small">
+        <tr><th><span class="chk"></span></th><th>取引</th><th>取引日</th><th>買い手</th><th class="num">取引金額（税抜）</th><th>支払期日</th><th><span class="co">⑤</span>入金日</th><th><span class="co">⑥</span>判定</th><th>操作</th></tr>
+        <tr><td><span class="chk on"></span></td><td class="mono">T-20261209-0017</td><td>12-09</td><td>M-01 丸八商店</td><td class="num">156,000円</td><td>12-19</td><td><div class="in" style="min-height:22px;padding:1px 6px">2026-12-18</div></td><td><span class="bd">未入金</span></td><td><span class="co">⑦</span><span class="btn sm">記録</span></td></tr>
+        <tr><td><span class="chk on"></span></td><td class="mono">T-20261209-0021</td><td>12-09</td><td>M-01 丸八商店</td><td class="num">88,200円</td><td>12-19</td><td><div class="in" style="min-height:22px;padding:1px 6px">2026-12-18</div></td><td><span class="bd">未入金</span></td><td><span class="btn sm">記録</span></td></tr>
+        <tr class="hl"><td><span class="chk"></span></td><td class="mono">T-20261205-0044</td><td>12-05</td><td>B-02 料亭みなと</td><td class="num">72,000円</td><td>12-15</td><td><div class="in err" style="min-height:22px;padding:1px 6px">2026-12-04</div><div class="errt">入金日は取引日から今日までの日付を入力してください</div></td><td><span class="bd solid">期日超過・未入金</span></td><td><span class="btn sm">記録</span></td></tr>
+        <tr><td><span class="chk"></span></td><td class="mono">T-20261210-0003</td><td>12-10</td><td>R-01 寿司 浜乃</td><td class="num">41,500円</td><td>12-17</td><td>2026-12-16</td><td><span class="bd">期日内</span></td><td><span class="co">⑨</span><span class="btn sm">修正…</span></td></tr>
+        <tr><td><span class="chk"></span></td><td class="mono">T-20261204-0012</td><td>12-04</td><td>B-01 桜浜スーパー</td><td class="num">210,000円</td><td>12-19</td><td>2026-12-17</td><td><span class="bd">期日内</span></td><td><span class="btn sm">修正…</span></td></tr>
+      </table>
+      <div style="margin-top:8px"><span class="co">⑧</span><span class="btn pri">選択した 2件を同じ入金日で記録</span> <span class="small muted">金額は取引金額と同額（一部入金は扱わない【要確認: Q02】）</span></div>
+      <div class="row" style="margin-top:10px">
+        <div class="col"><div class="box"><h2>CSV 取込のプレビュー（③ 押下後のダイアログ）</h2>
+          <table class="t small"><tr><th>行</th><th>取引コード</th><th>入金日</th><th>結果</th></tr>
+            <tr><td>1</td><td class="mono">T-20261209-0017</td><td>2026-12-18</td><td>取込可</td></tr>
+            <tr><td>2</td><td class="mono">T-20261210-0003</td><td>2026-12-16</td><td>スキップ（記録済み）</td></tr>
+            <tr class="hl"><td>3</td><td class="mono">T-20261299-0001</td><td>2026-12-18</td><td>⚠ 取引が見つかりません</td></tr></table>
+          <div class="hint">エラー行があっても正常行だけ取り込むか選択。形式は【要確認: Q02】</div></div></div>
+        <div class="col"><div class="box"><h2>入金日の修正（⑨ 押下後のダイアログ）</h2>
+          <div class="small">T-20261210-0003 入金日 2026-12-16 → <span class="in" style="display:inline-block;min-height:22px;padding:1px 6px">2026-12-15</span><br>修正理由（必須）<div class="in" style="min-height:22px;padding:1px 6px">通帳確認で入金日の誤記を発見</div>
+          奨励金が確定済みの期間なら、修正後の差額は次期に調整（SCR-603）。照合責任者の承認が必要。</div></div></div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-301 相対取引入力</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc">
+  <aside class="side" data-active="trades"></aside>
+  <div class="wrap">
+    <header class="top" data-user="佐々木 健" data-role="取引担当"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-301</div><h1>相対取引の登録 — 業務日 2026-12-18</h1></div>
+        <div class="acts"><span class="small muted">連続入力：登録後にロットを保持し、買い手・数量・単価をクリア</span></div></div>
+      <div class="banner"><span class="co">⑨</span><b>登録できません：参加上限（1日 800,000円）を超えます</b>
+        <div class="small">B-02 料亭みなと の本日の取引合計 650,000円 ＋ 今回 210,000円 ＝ 860,000円。数量・単価を見直すか、取引責任者に相談してください。</div></div>
+      <div class="row">
+        <div class="col" style="flex:1.35">
+          <div class="box">
+            <div class="g2">
+              <div class="f"><label class="req"><span class="co">①</span>業務日</label><div class="in ro">2026-12-18（金）営業中</div></div>
+              <div class="f"><label class="req"><span class="co">②</span>ロット<span class="kbd">F2 検索</span></label><div class="in sel">L-20261218-012 ぶり（残 180kg）評価 A／特選</div></div>
+              <div class="f span2"><label class="req"><span class="co">③</span>買い手<span class="kbd">F3 検索</span></label><div class="in sel err">B-02 料亭みなと（売買参加者・承認 承-2202・有効）</div>
+                <div class="errt">参加上限（1日 800,000円）を超えます</div></div>
+              <div class="f"><label class="req"><span class="co">④</span>数量（kg）</label><div class="in num">150</div><div class="hint">残 180kg 以内、0.1 単位</div></div>
+              <div class="f"><label class="req"><span class="co">⑤</span>単価（円/kg）</label><div class="in num">1,400</div><div class="hint">円単位の整数</div></div>
+              <div class="f"><label><span class="co">⑥</span>金額（税抜・自動計算）</label><div class="in ro num">210,000円</div></div>
+              <div class="f"><label><span class="co">⑦</span>備考</label><div class="in">店頭用、明朝引取り</div></div>
+            </div>
+          </div>
+          <div><span class="co">⑩</span><span class="btn dis">登録（確認待ちへ）<span class="kbd">Ctrl+Enter</span></span>
+            <span class="co">⑪</span><span class="btn">一時保存（下書き）</span> <span class="co">⑫</span><span class="btn">クリア<span class="kbd">Esc</span></span></div>
+          <div class="small muted" style="margin-top:4px">登録すると「確認待ち」になり、起票者以外の取引責任者が承認して確定します。</div>
+        </div>
+        <div class="col">
+          <div class="box"><h2><span class="co">⑧</span>確定前チェック（入力のたびにサーバーで判定）</h2>
+            <table class="t small">
+              <tr><th>項目</th><th>結果</th><th>内容</th></tr>
+              <tr><td>買い手の資格</td><td class="nw">✔ OK</td><td>承認 承-2202 有効（2026-04-01〜2027-03-31）</td></tr>
+              <tr class="hl"><td><b>参加上限</b></td><td class="nw"><b>✖ NG</b></td><td>650,000 ＋ 210,000 ＞ 800,000円</td></tr>
+              <tr><td>ロット残数量</td><td class="nw">✔ OK</td><td>残 180kg ≧ 150kg</td></tr>
+              <tr><td>ロット評価</td><td class="nw">✔ OK</td><td>評価済（03:05 岡田）</td></tr>
+              <tr><td>売り手（卸売業者）</td><td class="nw">✔ OK</td><td>W-01 桜浜水産 市場登録 有効</td></tr>
+              <tr><td>業務日</td><td class="nw">✔ OK</td><td>未締め・未来日でない</td></tr>
+            </table></div>
+          <div class="box"><h2>その他の拒否理由（表示例）</h2>
+            <div class="small">・許可が一時停止中のため取引できません（M-03）<br>・承認が再審査中のため取引できません（B-03）<br>・許可が失効しているため取引できません（M-04）<br>・承認の有効期間外です<br>・数量（200）がロットの残数量（180）を超えています<br>・評価前のロットは取引できません。先に評価を登録してください<br>・締め済みの業務日（2026-12-17）の取引は直接変更できません。訂正申請を使ってください。<br>・通信が切れているため登録できません（取引はオンライン必須）</div></div>
+        </div>
+      </div>
+      <div class="box"><h2><span class="co">⑬</span>この画面で自分が登録した取引（本日）</h2>
+        <table class="t small"><tr><th>取引コード</th><th>ロット</th><th>買い手</th><th class="num">数量</th><th class="num">金額</th><th>状態</th><th>登録</th></tr>
+          <tr><td class="mono">T-20261218-0187</td><td>L-20261218-012 ぶり</td><td>M-01 丸八商店（仲卸・許可）</td><td class="num">30kg</td><td class="num">42,000円</td><td><span class="bd dash">確認待ち</span></td><td>09:38</td></tr>
+          <tr><td class="mono">T-20261218-0185</td><td>L-20261218-009 さば</td><td>R-01 寿司 浜乃（買出人）</td><td class="num">40kg</td><td class="num">26,000円</td><td><span class="bd">確定</span></td><td>09:31</td></tr>
+        </table></div>
+    </main>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-311 せり結果登録</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc">
+  <aside class="side" data-active="seri"></aside>
+  <div class="wrap">
+    <header class="top" data-user="大野 拓也" data-role="取引担当"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-311</div><h1>せり結果の記録 — 業務日 2026-12-18</h1></div></div>
+      <div class="banner info">せり人が確定した<strong>最終結果</strong>だけを入力します。手やりの記号・符丁や写真からの自動読み取りはしません（FR-SERI-01／T3）。せりは取引全体の約1割（相対取引が主）。</div>
+      <div class="row">
+        <div class="col" style="flex:1.3">
+          <div class="box"><div class="g2">
+            <div class="f"><label class="req"><span class="co">①</span>業務日</label><div class="in ro">2026-12-18（金）営業中</div></div>
+            <div class="f"><label class="req"><span class="co">②</span>ロット<span class="kbd">F2</span></label><div class="in sel">L-20261218-010 真鯛（残 140kg）評価 A／上</div></div>
+            <div class="f span2" style="position:relative"><label class="req"><span class="co">③</span>落札者（仲卸・売買参加者のみ）<span class="kbd">F3</span></label><div class="in sel">B-01</div>
+              <div style="border:1px solid #333;background:#fff;box-shadow:3px 3px 0 #aaa">
+                <div style="padding:4px 8px;background:#ddd">B-01 桜浜スーパー株式会社（売買参加者・承認 承-2201）</div>
+                <div style="padding:4px 8px">B-02 料亭みなと（売買参加者・承認 承-2202）</div>
+                <div style="padding:4px 8px">M-01 丸八商店（仲卸・許可 許-1101）</div>
+                <div style="padding:4px 8px">M-02 浜一水産（仲卸・許可 許-1102）</div>
+                <div style="padding:4px 8px;color:#888">M-03 魚源（仲卸・許可）— 取引不可: 許可が一時停止中のため取引できません</div>
+                <div style="padding:4px 8px;color:#888">B-03 港町フーズ（売買参加者・承認）— 取引不可: 承認が再審査中のため取引できません</div>
+              </div>
+              <div class="hint">買出人・卸売業者は候補に表示しない。コード直接入力時は「せりに参加できるのは仲卸・売買参加者のみです」【要確認: N-03】</div></div>
+            <div class="f"><label class="req"><span class="co">④</span>数量（kg）</label><div class="in num">60</div></div>
+            <div class="f"><label class="req"><span class="co">⑤</span>落札単価（円/kg）</label><div class="in num">1,350</div></div>
+            <div class="f"><label><span class="co">⑥</span>金額（税抜・自動）</label><div class="in ro num">81,000円</div></div>
+            <div class="f"><label class="req"><span class="co">⑦</span>落札時刻</label><div class="in">04:36</div><div class="hint">業務日の 02:00〜現在</div></div>
+            <div class="f"><label class="req"><span class="co">⑧</span>確認者（せり人・記録者以外）</label><div class="in sel">中川 誠司（せり人）</div></div>
+            <div class="f"><label><span class="co">⑨</span>備考</label><div class="in">2番せり</div></div>
+          </div></div>
+          <div><span class="co">⑩</span><span class="btn pri">せり結果を記録（確認待ちへ）<span class="kbd">Ctrl+Enter</span></span> <span class="btn">クリア</span></div>
+        </div>
+        <div class="col">
+          <div class="box"><h2><span class="co">⑪</span>本日のせり記録（SCR-312 へ）</h2>
+            <table class="t small"><tr><th>取引コード</th><th>ロット</th><th>落札者</th><th class="num">金額</th><th>時刻</th><th>状態</th></tr>
+              <tr><td class="mono">T-…-0183</td><td>真鯛</td><td>B-01</td><td class="num">81,000円</td><td>04:36</td><td><span class="bd dash">確認待ち</span></td></tr>
+              <tr><td class="mono">T-…-0151</td><td>まぐろ（生）</td><td>M-02</td><td class="num">294,000円</td><td>03:58</td><td><span class="bd">確定</span></td></tr>
+              <tr><td class="mono">T-…-0122</td><td>秋鮭</td><td>M-01</td><td class="num">52,500円</td><td>03:20</td><td><span class="bd">確定</span></td></tr>
+            </table></div>
+          <div class="anno">せりも相対取引と同じ状態遷移（確認待ち → 承認 → 確定）。資格・数量の判定も同じ（BR-PERM-01、BR-LOT-02）。</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

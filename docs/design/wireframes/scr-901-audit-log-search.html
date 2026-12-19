@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-901 監査ログ検索</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc">
+  <aside class="side" data-active="audit"></aside>
+  <div class="wrap">
+    <header class="top" data-user="藤井 隆" data-role="システム管理者"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-901</div><h1>監査ログ検索</h1></div>
+        <div class="acts"><span class="co">④</span><span class="btn">検索結果を CSV 出力</span></div></div>
+      <div class="box"><div class="g4">
+        <div class="f"><label class="req"><span class="co">①</span>期間（記録日時）</label><div class="row" style="gap:4px;align-items:center"><div class="in" style="flex:1">2026-12-10</div>〜<div class="in" style="flex:1">2026-12-18</div></div><div class="hint">最大 31日。7年前まで検索可</div></div>
+        <div class="f"><label>業務日</label><div class="in"></div></div>
+        <div class="f"><label>取引コード</label><div class="in">T-20261210-0099</div></div>
+        <div class="f"><label>参加者</label><div class="in sel"></div></div>
+        <div class="f"><label>操作種別</label><div class="in sel">すべて（作成・更新・承認・却下・締め・権限変更・ログイン失敗…）</div></div>
+        <div class="f"><label>操作者</label><div class="in sel"></div></div>
+        <div class="f"><label>対象</label><div class="in sel">すべて</div></div>
+        <div class="f"><label>&nbsp;</label><span class="btn pri">検索</span> <span class="btn">クリア</span></div>
+      </div></div>
+      <div class="small" style="margin-bottom:4px"><span class="co">⑤</span>4件（0.4秒）　<span class="muted">監査ログは追記のみ。画面・API から変更・削除はできません。</span></div>
+      <span class="co">②</span>
+      <table class="t small">
+        <tr><th>記録日時</th><th>操作者</th><th>端末</th><th>操作種別</th><th>対象</th><th>変更内容（変更前 → 変更後）</th><th>理由</th></tr>
+        <tr class="hl"><td class="nw">12-18 09:52</td><td>佐々木 健</td><td>PC-OFFICE-02</td><td>訂正申請</td><td class="mono">T-20261210-0099</td><td>状態: 確定 → 訂正申請中 ／ 申請: 数量 30 → 28</td><td>計量票の再確認で 2kg 不足</td></tr>
+        <tr><td class="nw">12-16 10:14</td><td>石井 早苗</td><td>PC-OFFICE-05</td><td>入金記録</td><td class="mono">T-20261210-0099</td><td>入金日: — → 2026-12-16</td><td>—</td></tr>
+        <tr><td class="nw">12-11 08:52</td><td>山口 美穂</td><td>PC-OFFICE-01</td><td>締め</td><td>業務日 2026-12-10</td><td>状態: 営業中 → 締め済み</td><td>—</td></tr>
+        <tr><td class="nw">12-10 04:20</td><td>原田 恵</td><td>PC-COUNTER-03</td><td>承認</td><td class="mono">T-20261210-0099</td><td>状態: 確認待ち → 確定</td><td>—</td></tr>
+      </table>
+      <div class="box" style="margin-top:10px"><h2><span class="co">③</span>選択行の詳細（12-18 09:52 訂正申請）</h2>
+        <table class="t small"><tr><th>項目</th><th>変更前</th><th>変更後</th></tr>
+          <tr><td>trades.status</td><td>confirmed（確定）</td><td>under_correction（訂正申請中）</td></tr>
+          <tr><td>trade_corrections（新規）</td><td>—</td><td>C-0013：数量 28kg、単価 1,100円、証憑 計量票_20261210_002.jpg</td></tr>
+          <tr><td>操作の文脈</td><td colspan="2">画面 SCR-321、セッション開始 08:30、IP 10.20.3.12、PIN 切替なし</td></tr></table></div>
+      <div class="pager"><span class="co">⑥</span>CSV 出力は出力操作自体も監査ログに記録。参加者の個人情報はマスクして出力</div>
+    </main>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

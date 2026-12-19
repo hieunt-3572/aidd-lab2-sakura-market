@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-304 取引承認</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc">
+  <aside class="side" data-active="approvals"></aside>
+  <div class="wrap">
+    <header class="top" data-user="原田 恵" data-role="取引責任者（承認）"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-304</div><h1>取引承認（確認待ち）</h1></div>
+        <div class="acts"><span class="co">⑧</span><span class="small">確認待ち <b>6件</b>／最古 07:58（1時間44分経過）</span></div></div>
+      <div class="box"><div class="row" style="align-items:flex-end">
+        <div class="f" style="width:150px"><label><span class="co">①</span>業務日</label><div class="in">2026-12-18</div></div>
+        <div class="f"><label>種別</label><div><span class="chk on"></span>相対取引 <span class="chk on"></span>せり</div></div>
+        <div class="f" style="width:150px"><label>起票者</label><div class="in sel">すべて</div></div>
+        <div class="f" style="width:150px"><label>金額（以上）</label><div class="in num"></div></div>
+        <span class="btn sm">絞り込み</span></div></div>
+      <div class="row">
+        <div class="col" style="flex:2.1">
+          <span class="co">②</span>
+          <table class="t small">
+            <tr><th></th><th>取引コード</th><th>種別</th><th>ロット・品目</th><th>買い手（区分・根拠）</th><th class="num">数量</th><th class="num">金額</th><th>起票</th><th>再チェック</th></tr>
+            <tr><td><span class="chk on"></span></td><td class="mono">T-20261218-0179</td><td>相対</td><td>L-…-007 まぐろ（生）</td><td>M-01 丸八商店（仲卸・許可）</td><td class="num">40kg</td><td class="num">168,000円</td><td>佐々木 07:58</td><td>✔</td></tr>
+            <tr class="hl"><td><span class="co">③</span><span class="chk"></span></td><td class="mono">T-20261218-0181</td><td>相対</td><td>L-…-012 ぶり</td><td>M-03 魚源（仲卸・許可）</td><td class="num">50kg</td><td class="num">70,000円</td><td>佐々木 08:05</td><td><b>✖ 許可が一時停止中</b></td></tr>
+            <tr><td><span class="chk on"></span></td><td class="mono">T-20261218-0183</td><td>せり</td><td>L-…-010 真鯛</td><td>B-01 桜浜スーパー（売買参加者・承認）</td><td class="num">60kg</td><td class="num">81,000円</td><td>大野 08:40</td><td>✔</td></tr>
+            <tr class="mute"><td><span class="co">④</span><span class="chk"></span></td><td class="mono">T-20261218-0184</td><td>相対</td><td>L-…-011 ほたて</td><td>R-03 居酒屋 潮騒（買出人）</td><td class="num">20kg</td><td class="num">36,000円</td><td><b>原田（本人）</b> 08:55</td><td>本人起票</td></tr>
+            <tr><td><span class="chk on"></span></td><td class="mono">T-20261218-0187</td><td>相対</td><td>L-…-012 ぶり</td><td>M-01 丸八商店（仲卸・許可）</td><td class="num">30kg</td><td class="num">42,000円</td><td>佐々木 09:38</td><td>✔</td></tr>
+            <tr><td><span class="chk"></span></td><td class="mono">T-20261218-0188</td><td>相対</td><td>L-…-013 あじ</td><td>B-02 料亭みなと（売買参加者・承認）</td><td class="num">80kg</td><td class="num">72,000円</td><td>大野 09:40</td><td>✔</td></tr>
+          </table>
+          <div style="margin-top:8px"><span class="co">⑤</span><span class="btn pri">選択した 3件を承認して確定<span class="kbd">Alt+A</span></span>
+            <span class="co">⑥</span><span class="btn dng">却下（取消）…</span>
+            <span class="small muted">　承認前にサーバーで資格・数量を再判定。NG の行は選択不可</span></div>
+          <div class="anno">本人が起票した取引はチェック不可（起票者 ≠ 承認者：02-08、FIG-004「取引実行＝承認」）。却下すると「取消」になり下書きへは戻らない（FIG-012）。ロットの数量は自動で戻る。</div>
+        </div>
+        <div class="col">
+          <div class="box"><h2><span class="co">⑦</span>選択中の取引 T-20261218-0181</h2>
+            <div class="small">相対取引／業務日 2026-12-18<br>ロット L-20261218-012 ぶり（残 180kg）<br>買い手 M-03 魚源（仲卸・許可 許-1103）<br>50kg × 1,400円 ＝ 70,000円<br>起票 佐々木 健 08:05</div>
+            <div class="banner" style="margin-top:8px"><b>確定できません: 許可が一時停止中のため取引できません</b><div class="small">起票後（08:12）に一時停止。却下して買い手に連絡してください。</div></div>
+            <div class="f"><label class="req">却下理由</label><div class="in">買い手の許可一時停止のため</div></div>
+            <div style="margin-top:6px"><span class="btn dis">承認</span> <span class="btn dng">却下（取消）</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

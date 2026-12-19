@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-002 ユーザー切替（PIN）</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="tb">
+  <div class="tbar">
+    <div class="ttl">SCR-002 ユーザー切替（PIN）</div>
+    <div class="st"><span>端末 TAB-DOCK-03（第2荷受場）</span><span class="net ok">● オンライン</span><span class="bd">未送信 2件</span></div>
+  </div>
+  <div class="tmain">
+    <div class="row" style="gap:18px">
+      <div class="col" style="flex:1.25">
+        <div class="f"><label><span class="co">①</span>この端末の本日の担当者（タップして選択）</label></div>
+        <div class="chips" style="margin-bottom:10px">
+          <div class="chip">高橋 誠<br>受付</div>
+          <div class="chip on">伊藤 涼<br>配送</div>
+          <div class="chip">森 千尋<br>受付</div>
+          <div class="chip">岡田 大樹<br>評価</div>
+          <div class="chip">木村 翔<br>配送</div>
+          <div class="chip">斎藤 葵<br>受付</div>
+        </div>
+        <div class="f"><label><span class="co">②</span>選択中の担当者</label><div class="in ro">伊藤 涼（配送担当）</div></div>
+        <div class="banner" style="font-size:15px;margin-top:10px"><span class="co">⑦</span><b>PIN が正しくありません（あと 2 回でこの担当者の PIN 切替をロック）</b></div>
+        <div class="anno" style="font-size:13px"><span class="co">⑧</span>前の操作者「高橋 誠」の未送信 2 件は、高橋の名前のまま送信されます（操作者は記録時点で確定）。</div>
+        <div style="margin-top:10px;font-size:15px"><span class="co">⑥</span><span class="btn">一覧にいない担当者（ID・パスワードでログイン）</span></div>
+      </div>
+      <div class="col" style="flex:1">
+        <div class="f"><label class="req"><span class="co">③</span>PIN（6桁）</label></div>
+        <div class="row" style="gap:10px;font-size:30px;margin:6px 0 12px">● ● ● ○ ○ ○</div>
+        <div style="display:flex;gap:10px"><span class="co">④</span>
+          <div class="pad">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+            <span style="font-size:15px">消去</span><span>0</span><span style="font-size:15px">⌫</span>
+          </div>
+        </div>
+        <div class="hint" style="font-size:13px;margin-top:8px">物理キーボードの数字キー・Enter でも操作できます。</div>
+      </div>
+    </div>
+  </div>
+  <div class="tfoot">
+    <span class="co">⑤</span><span class="btn pri xl">切り替える</span>
+    <span class="btn">キャンセル</span>
+    <span style="margin-left:auto;font-size:14px">現在の操作者：高橋 誠（受付）／ 無操作 5 分で PIN 画面に戻ります</span>
+  </div>
+</div>
+</body></html>

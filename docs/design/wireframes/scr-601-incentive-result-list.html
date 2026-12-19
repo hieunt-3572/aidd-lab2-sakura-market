@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-601 奨励金計算結果一覧</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="pc">
+  <aside class="side" data-active="incentives"></aside>
+  <div class="wrap">
+    <header class="top" data-user="石井 早苗" data-role="照合事務"></header>
+    <main class="main">
+      <div class="ph"><div><div class="id">SCR-601</div><h1>完納奨励金 — 2026-11</h1></div>
+        <div class="acts"><span class="co">⑧</span><span class="btn">CSV（RPT-07）</span></div></div>
+      <div class="row small" style="margin-bottom:8px;align-items:center"><span class="co">①</span><b>期間</b><span class="in" style="width:120px;min-height:24px;padding:2px 6px">2026-11</span><span class="btn sm">表示</span>
+        <span class="co">②</span><span class="bd">計算前</span> → <span class="bd solid">計算済（未確定）</span> → <span class="bd">確定承認待ち</span> → <span class="bd">確定</span><span class="muted">　計算実行 12-18 09:15 石井 早苗</span></div>
+      <div class="box"><h2><span class="co">③</span>計算ルール（BR-INC-01）と適用規程版</h2>
+        <div class="small">奨励金 ＝ 期間の税抜取引金額 × 段階料率 × 110/100（円未満切捨て）。期間内に1件でも支払期日を過ぎた入金・未入金があれば0円。<br>
+        適用する規程版：<b>第1版（2026-04-01 発効、承認 2026-03-20）</b>　段階：0円〜 0.20% ／ 1,000,000円〜 0.30% ／ 5,000,000円〜 0.50%</div></div>
+      <div class="banner info small"><span class="co">④</span>保存・確定の前提：期間終了済み ✔ ／ 訂正中の取引 0件 ✔ ／ 支払期限前の未入金 0件 ✔（未達の場合は「支払期限前の未入金取引が 3 件あります。2026-12-25 を過ぎてから保存してください」等を表示し、ボタン無効）</div>
+      <span class="co">⑤</span>
+      <table class="t small">
+        <tr><th>買い手</th><th>区分</th><th class="num">取引件数</th><th class="num">対象金額（税抜）</th><th class="num">料率</th><th class="num">遅延</th><th class="num">未入金</th><th class="num">奨励金</th><th class="num">前回計算</th></tr>
+        <tr><td>M-01 丸八商店</td><td>仲卸</td><td class="num">38</td><td class="num">6,240,000円</td><td class="num">0.50%</td><td class="num">0</td><td class="num">0</td><td class="num"><b>34,320円</b></td><td class="num">—</td></tr>
+        <tr><td>B-01 桜浜スーパー株式会社</td><td>売買参加者</td><td class="num">29</td><td class="num">4,512,300円</td><td class="num">0.30%</td><td class="num">0</td><td class="num">0</td><td class="num"><b>14,890円</b></td><td class="num">—</td></tr>
+        <tr><td>M-02 浜一水産</td><td>仲卸</td><td class="num">24</td><td class="num">3,180,500円</td><td class="num">0.30%</td><td class="num">0</td><td class="num">0</td><td class="num"><b>10,495円</b></td><td class="num">—</td></tr>
+        <tr class="hl"><td>B-02 料亭みなと</td><td>売買参加者</td><td class="num">9</td><td class="num">812,400円</td><td class="num">0.20%</td><td class="num"><b>1件</b></td><td class="num">0</td><td class="num"><b>0円</b></td><td class="num">—</td></tr>
+        <tr><td>R-01 寿司 浜乃</td><td>買出人</td><td class="num">14</td><td class="num">455,000円</td><td class="num">0.20%</td><td class="num">0</td><td class="num">0</td><td class="num"><b>1,001円</b></td><td class="num">—</td></tr>
+        <tr><td>R-02 鮮魚 たなか</td><td>買出人</td><td class="num">12</td><td class="num">398,700円</td><td class="num">0.20%</td><td class="num">0</td><td class="num">0</td><td class="num"><b>877円</b></td><td class="num">—</td></tr>
+        <tr class="hl"><td colspan="3"><b>合計（6名）</b></td><td class="num">15,598,900円</td><td></td><td class="num">1件</td><td class="num">0</td><td class="num"><b>61,583円</b></td><td></td></tr>
+      </table>
+      <div style="margin-top:8px"><span class="co">⑥</span><span class="btn">再計算</span> <span class="co">⑦</span><span class="btn pri">確定を申請（照合責任者の承認へ）</span>
+        <span class="small muted">　確定後の再計算は承認制。確定後の訂正・入金日修正の差額は次期に調整（SCR-603、前期の結果は変えない）</span></div>
+      <div class="anno">買い手名クリックで SCR-602 明細へ。対象の区分は【要確認: Q03】（仮定：仲卸・売買参加者・買出人）。遅延のある買い手は0円（猶予期間なし）。</div>
+    </main>
+  </div>
+</div>
+<script src="_shared/wireframe-pc-shell.js"></script>
+</body></html>

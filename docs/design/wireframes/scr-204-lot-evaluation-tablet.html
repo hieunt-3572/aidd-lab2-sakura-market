@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SCR-204 評価結果登録（タブレット）</title>
+<link rel="stylesheet" href="_shared/wireframe.css"></head>
+<body>
+<div class="tb">
+  <div class="tbar">
+    <div class="ttl">SCR-204 評価結果（目利き・下見）登録</div>
+    <div class="st"><span>業務日 2026-12-18</span><span>岡田 大樹（評価）</span><span class="btn sm" style="min-height:40px;padding:8px 12px;font-size:14px">担当者切替</span><span class="net ok">● オンライン</span></div>
+  </div>
+  <div class="tmain">
+    <div class="row" style="gap:16px">
+      <div class="col" style="flex:0.95">
+        <div class="f"><label><span class="co">①</span>ロットコード末尾で絞込</label><div class="in">039</div></div>
+        <div class="f" style="margin-top:8px"><label><span class="co">②</span>未評価のロット（受付順）</label></div>
+        <table class="t" style="font-size:15px">
+          <tr><th>ロット</th><th>品目</th><th>数量</th></tr>
+          <tr class="hl"><td class="mono"><b>L-20261218-039</b></td><td>まぐろ（生）</td><td class="num">320kg</td></tr>
+          <tr><td class="mono">L-20261218-040</td><td>するめいか</td><td class="num">250kg</td></tr>
+          <tr><td class="mono">L-20261218-041</td><td>あじ</td><td class="num">400kg</td></tr>
+        </table>
+        <div class="box" style="margin-top:10px;font-size:14px"><h2 style="font-size:14px"><span class="co">③</span>選択中のロット</h2>
+          L-20261218-039 まぐろ（生）320kg<br>荷受 W-01 桜浜水産 ／ 出荷者 第一桜丸<br>受付 02:41 高橋 誠 ／ 取引 0件</div>
+      </div>
+      <div class="col" style="flex:1.35">
+        <div class="f"><label class="req"><span class="co">④</span>鮮度</label>
+          <div class="chips"><div class="chip on">A（良）</div><div class="chip">B（普通）</div><div class="chip">C（要注意）</div></div></div>
+        <div class="f" style="margin-top:8px"><label class="req"><span class="co">⑤</span>等級</label>
+          <div class="chips"><div class="chip on">特選</div><div class="chip">上</div><div class="chip">並</div><div class="chip">規格外</div><div class="chip">入力…</div></div></div>
+        <div class="f" style="margin-top:8px"><label><span class="co">⑥</span>メモ（脂のり・傷など）</label><div class="in" style="font-size:17px">尾の身割れ1本、他良好</div></div>
+        <div class="f" style="margin-top:8px"><label class="req"><span class="co">⑦</span>確認者（評価者と別の人）</label>
+          <div class="chips"><div class="chip">岡田 大樹</div><div class="chip on">森 千尋</div><div class="chip">斎藤 葵</div></div></div>
+        <div class="f" style="margin-top:8px"><label class="req"><span class="co">⑧</span>判定時刻</label><div class="in" style="width:220px">03:12</div></div>
+        <div class="anno" style="font-size:13px"><span class="co">⑩</span>判定は人が行い、システムは記録のみ（自動判定・画像判定なし：CAP-HUMAN-01／T3）。取引済みロットの再評価は理由必須で、既存の評価は上書きせず履歴に追加。</div>
+      </div>
+    </div>
+  </div>
+  <div class="tfoot">
+    <span class="co">⑨</span><span class="btn pri xl">評価を記録</span><span class="btn">次のロットへ</span>
+    <span style="margin-left:auto;font-size:14px">オフライン時は記録不可（受付・引渡しのみ一時保存）</span>
+  </div>
+</div>
+</body></html>
