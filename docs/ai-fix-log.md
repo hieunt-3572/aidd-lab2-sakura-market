@@ -21,6 +21,7 @@ Mọi lỗi đều được phát hiện bằng test hoặc bằng cách đọc 
 | 14 | Bán được lô chưa đánh giá, bán khi 卸売業者 bị dừng, ngày giao dịch tương lai; hủy được giao dịch đã có thanh toán | Review độc lập | Thêm các điều kiện vào `create_trade` và `cancel_trade` |
 | 15 | Lưu 完納奨励金 ngay khi hết tháng → người mua còn trong hạn thanh toán bị ghi 0 như kết quả cuối | Review độc lập | Chỉ cho lưu khi mọi giao dịch chưa trả đã quá hạn và không còn giao dịch đang đính chính |
 | 16 | Lỗi DB thô (tên constraint, thông điệp RLS) hiện thẳng cho người dùng | Review độc lập | Chỉ hiện thông điệp nghiệp vụ do hàm SQL đưa ra; lỗi khác đổi thành câu chung, ghi log phía server |
+| 17 | Hiển thị 税係数 bằng `tax_factor * 100` → `110.00000000000001/100` do sai số dấu phẩy động | Kiểm thử trên trình duyệt (TC09) | Thêm `formatTaxFactor` làm tròn khi hiển thị, có unit test |
 
 ## Phần tôi (PL) tự review
 

@@ -72,10 +72,11 @@ Không có project Supabase: `npx supabase start` dựng bản cục bộ trong 
 
 | Lệnh | Nội dung | Kết quả gần nhất |
 |---|---|---|
-| `npm test` | Unit test (vitest): tính 完納奨励金, khi nào được lưu kết quả, tư cách 許可/承認, đường dẫn công khai, chống open redirect, ẩn lỗi DB thô | 57/57 pass |
+| `npm test` | Unit test (vitest): tính 完納奨励金, khi nào được lưu kết quả, tư cách 許可/承認, đường dẫn công khai, chống open redirect, ẩn lỗi DB thô | 61/61 pass |
 | `npm run test:db` | Luật ở tầng DB trên Postgres tạm (Docker): RLS, người tạo ≠ người duyệt, khóa ngày đã chốt, đính chính, giữ hàng, せり, thanh toán, quy chế, 2 giao dịch đồng thời | 18 nhóm pass |
 | `bash scripts/http-smoke-test-local.sh <URL>` | Đi qua app thật trên Supabase cục bộ: chặn ẩn danh, đăng nhập, 25 màn hình, các luồng chính | 61/61 pass |
 | `npm run typecheck`, `npm run lint`, `npm run build` | Kiểu, lint, build | pass |
+| [Kịch bản trên trình duyệt](docs/browser-test-scenario.md) | 10 TC chạy bằng Claude in Chrome, có GIF bằng chứng | 10/10 PASS |
 
 ## Thư mục
 

@@ -4,7 +4,7 @@ import { PostForm, RoleNotice, SubmitButton } from "@/components/form-controls";
 import { Card, DataTable, DefinitionList, PageHeader, StatusBadge } from "@/components/ui-primitives";
 import { hasRole, requireUser } from "@/lib/auth/current-user";
 import { RULE_STATUS_LABEL } from "@/lib/domain/market-labels";
-import { formatDateTime, formatRate, formatYen } from "@/lib/format/format-japanese-values";
+import { formatDateTime, formatRate, formatYen, formatTaxFactor } from "@/lib/format/format-japanese-values";
 import { createSupabaseServerClient } from "@/lib/supabase/server-client";
 
 type RuleDetail = {
@@ -33,7 +33,7 @@ export default async function RuleVersionDetailPage({ params, searchParams }: Pa
           <DefinitionList items={[
             ["状態", <StatusBadge key="s" status={r.status} labels={RULE_STATUS_LABEL} />],
             ["適用開始日", r.effective_from],
-            ["税係数", `${Number(r.tax_factor) * 100}/100`],
+            ["税係数", formatTaxFactor(r.tax_factor)],
             ["備考", r.note ?? "—"],
             ["起票", `${r.creator?.display_name ?? "移行データ"}（${formatDateTime(r.created_at)}）`],
             ["承認", r.approved_at ? `${r.approver?.display_name ?? "移行データ"}（${formatDateTime(r.approved_at)}）` : "—"],

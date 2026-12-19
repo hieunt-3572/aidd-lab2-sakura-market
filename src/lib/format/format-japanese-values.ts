@@ -22,3 +22,7 @@ export function formatRate(rate: number | string): string {
 export function todayInTokyo(): string {
   return new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
 }
+
+export function formatTaxFactor(factor: number | string): string {
+  return `${Math.round(Number(factor) * 100)}/100`;
+}

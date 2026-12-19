@@ -3,7 +3,7 @@ import { Badge, Card, DataTable, DefinitionList, PageHeader, TextLink } from "@/
 import { requireUser } from "@/lib/auth/current-user";
 import { dueDateOf } from "@/lib/domain/incentive-calculation";
 import { loadIncentivePeriod } from "@/lib/data/incentive-period-loader";
-import { formatRate, formatYen, todayInTokyo } from "@/lib/format/format-japanese-values";
+import { formatRate, formatYen, todayInTokyo, formatTaxFactor } from "@/lib/format/format-japanese-values";
 import { resolvePeriod } from "@/lib/format/month-range";
 import { createSupabaseServerClient } from "@/lib/supabase/server-client";
 
@@ -28,8 +28,8 @@ export default async function IncentiveDetailPage({ params, searchParams }: Page
               ["規程版", <TextLink key="r" href={`/rules/${rule.id}`}>第{rule.version_no}版</TextLink>],
               ["対象金額（税抜）", formatYen(s.eligibleAmount)],
               ["段階料率", formatRate(s.rate)],
-              ["税係数", `${Number(rule.tax_factor) * 100}/100`],
-              ["計算式", `${formatYen(s.eligibleAmount)} × ${formatRate(s.rate)} × ${Number(rule.tax_factor) * 100}/100 → 円未満切捨て`],
+              ["税係数", formatTaxFactor(rule.tax_factor)],
+              ["計算式", `${formatYen(s.eligibleAmount)} × ${formatRate(s.rate)} × ${formatTaxFactor(rule.tax_factor)} → 円未満切捨て`],
               ["遅延・期日超過の未入金", `${s.lateCount}件`],
               ["奨励金", <b key="i" className={s.incentive === 0 ? "text-rose-700" : ""}>{formatYen(s.incentive)}{s.lateCount > 0 && "（遅延があるため0円）"}</b>],
             ]} />
