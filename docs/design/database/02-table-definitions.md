@@ -233,7 +233,7 @@ INSERT のみ。`trade_effective_v` = trades＋調整の合計＋申請状態（
 
 | テーブル | 目的 | 主要列 | 保管 |
 |---|---|---|---|
-| shared_devices | 共用タブレットの登録 | device_code UK、token_hash、location、status | 廃止後も7年 |
+| shared_devices | 共用タブレットの登録と同期状況 | device_code UK、token_hash、location、status、pending_ops_count（端末が報告した送信待ち件数）、pending_oldest_business_date、last_sync_at（ADR-008 決定 8） | 廃止後も7年 |
 | security_events | ログイン失敗・ロック・権限外アクセス・締め済み日への変更の試み | at、event_type、staff_id、device_id、ip、detail | 7年 |
 | personal_data_access_logs | 連絡先の閲覧記録（APPI） | at、staff_id、participant_id、purpose | 7年 |
 | qualification_status_history | 資格の状態変更履歴 | qualification_id、from/to、reason、release_condition、changed_by | 7年 |
@@ -248,12 +248,13 @@ INSERT のみ。`trade_effective_v` = trades＋調整の合計＋申請状態（
 | eligibility_checks | 参加資格の判定記録（取引・承認・引渡し・解除・訂正） | participant_id、qualification_id、check_point、result、reason | 7年 |
 | sync_conflicts | オフライン同期で受け付けられなかった操作 | client_op_id、op_type、conflict_type、payload、status | 7年 |
 | daily_reconciliations | 日次照合表（締め時に確定） | business_date UK、totals、diff_count、status | 7年 |
+| reconciliation_gap_notes | 差異のある取引ごとの差異メモ（締めの前提） | business_date FK、trade_id FK、note、noted_by、noted_at。UK (business_date, trade_id) | 7年 |
 | disputes | 紛争（FR-SETTLE-03） | dispute_code、trade_id、cause_code、owner、due_on、status、result | 7年 |
 | payment_import_batches | 入金 CSV の取込単位 | file_sha256 UK、row_count、error_count | 7年 |
 | attachments | 証憑・帳票ファイルのメタデータ | owner_type/id、storage_key、sha256、retention_class、storage_tier | 区分による（ADR-010） |
 | incentive_periods | 奨励金の算定期間とロック | period_code PK、start/end、status、locked_by | 7年 |
 | incentive_adjustments | ロック後の差額（次期計上） | source_period、applied_period、trade_adjustment_id、amount_delta | 7年 |
-| accounting_export_batches / accounting_export_lines | 会計 CSV の出力単位と行 | batch_code UK、sha256、status ／ participant_id、total、tax、line_status | 7年 |
+| accounting_export_batches / accounting_export_lines | 会計 CSV の出力単位と行 | batch_code UK、sha256、status（generated・held・sent・voided）、scheduled_send_at、sent_at ／ participant_id、total、tax、line_status | 7年 |
 | notifications / notification_settings | 通知の outbox と設定 | idempotency_key UK、status、attempts ／ event_type UK、recipients | 3年（【要確認】） |
 | job_runs | バッチの実行記録 | job_name、business_date、status、error | 3年（【要確認】） |
 | migration_batches / legacy_id_map | 移行の実行単位と旧キーの対応 | wave、rehearsal_no、counts ／ (entity, legacy_key) PK、new_id | 本番移行の受入後もプロジェクト保管方針に従う |

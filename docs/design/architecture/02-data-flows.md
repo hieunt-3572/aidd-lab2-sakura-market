@@ -165,16 +165,16 @@ sequenceDiagram
   SM->>A: 締めを実行
   A->>D: close_business_day()
   D->>D: 業務日ロックを取得（進行中の取引作成の終了を待つ）
-  D->>D: 確認待ち0件、未解消の同期競合0件、照合表が最新か
+  D->>D: 確認待ち0件、未解消の同期競合0件、端末が報告した送信待ち0件、差異メモ入力済み、照合表が最新か
   D->>D: business_days=closed、照合表を確定、business_day_lock_events に記録
   D->>D: outbox に「締め完了」イベント
   B->>D: create_accounting_export(業務日)
-  B->>B: CSV を生成・保存・送信（03-integrations §1）
+  B->>B: CSV を生成・保存（送信は締めた日の 12:00、03-integrations §1）
   Note over D: 以後、この業務日に属する行は UPDATE と DELETE を受け付けない
   opt 締め解除（会計 CSV の送信前に限る）
     SM->>A: 解除申請（理由）
     A->>D: request_reopen()
-    Note over A: 照合部門長が承認すると open に戻る。送信後は訂正フローのみ
+    Note over A: 申請中は CSV 送信を止める。照合部門長が承認すると open に戻り、未送信の CSV は無効。送信後は申請できず訂正フローのみ
   end
 ```
 

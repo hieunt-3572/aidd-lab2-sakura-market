@@ -9,17 +9,17 @@
     <main class="main">
       <div class="ph"><div><div class="id">SCR-701</div><h1>規程版（完納奨励金の料率表）</h1></div>
         <div class="acts"><span class="co">③</span><span class="btn pri">新しい版を起票（SCR-702）</span></div></div>
-      <div class="banner info small">規程の変更はプログラムを変えず、版の起票 → 承認（起票者以外の照合部門長）で行います。発効日は承認日の翌日以降に限り、確定済みの期間には遡りません（GOV-RULE-01、11-04）。変更できるのは料率・閾値・期日などの値のみ（計算式の構造変更は変更管理）【要確認: Q04】</div>
+      <div class="banner info small">規程の変更はプログラムを変えず、版の起票 → 承認（起票者以外の照合部門長）で行います。発効日は承認日の翌業務日以降に限り、確定済みの期間には遡りません（GOV-RULE-01、11-04）。変更できるのは料率・閾値・期日などの値のみ（計算式の構造変更は変更管理）【要確認: Q04】</div>
       <div class="row">
         <div class="col" style="flex:2.9">
           <span class="co">①</span>
           <table class="t small">
             <tr><th>版</th><th>発効日</th><th>終了日</th><th>料率（下限金額 → 料率）</th><th>状態</th><th>起票</th><th>承認</th><th>改定理由</th></tr>
-            <tr><td class="nw"><b>第3版</b></td><td class="nw">2027-04-01</td><td>—</td><td>0円〜0.25% ／ 1,000,000円〜0.35% ／ 5,000,000円〜0.55%</td><td><span class="bd dash">承認待ち</span></td><td>小池 12-17</td><td>—</td><td>2027年度 料率改定（第2版の差戻し後に再起票）</td></tr>
-            <tr class="mute"><td class="nw">第2版</td><td class="nw">2027-04-01</td><td>—</td><td>0円〜0.25% ／ 1,000,000円〜0.35% ／ 5,000,000円〜0.60%</td><td><span class="bd gray">差戻し</span></td><td>小池 12-10</td><td>上田 12-12 差戻し</td><td>2027年度 料率改定案</td></tr>
+            <tr><td class="nw"><b>第3版</b></td><td class="nw">2027-04-01</td><td>—</td><td>0円〜0.25% ／ 1,000,000円〜0.35% ／ 5,000,000円〜0.55%</td><td><span class="bd dash">承認待ち</span></td><td>小池 12-17</td><td>—</td><td>2027年度 料率改定（第2版の差戻し・取り下げ後に再起票）</td></tr>
+            <tr class="mute"><td class="nw">第2版</td><td class="nw">2027-04-01</td><td>—</td><td>0円〜0.25% ／ 1,000,000円〜0.35% ／ 5,000,000円〜0.60%</td><td><span class="bd gray">取り下げ</span></td><td>小池 12-10</td><td>上田 12-12 差戻し</td><td>2027年度 料率改定案</td></tr>
             <tr class="hl"><td class="nw"><b>第1版</b></td><td class="nw">2026-04-01</td><td class="nw">（2027-03-31 予定）</td><td>0円〜0.20% ／ 1,000,000円〜0.30% ／ 5,000,000円〜0.50%</td><td><span class="bd solid">発効中</span></td><td>移行データ</td><td>上田 2026-03-20</td><td>2026年度 完納奨励金 料率表</td></tr>
           </table>
-          <div class="pager">状態で絞込：<span class="chk on"></span>起票中 <span class="chk on"></span>承認待ち <span class="chk on"></span>発効待ち <span class="chk on"></span>発効中 <span class="chk"></span>終了 <span class="chk"></span>差戻し</div>
+          <div class="pager">状態で絞込：<span class="chk on"></span>承認待ち <span class="chk on"></span>発効待ち <span class="chk on"></span>発効中 <span class="chk"></span>終了 <span class="chk"></span>取り下げ</div>
         </div>
         <div class="col">
           <div class="box"><h2><span class="co">②</span>年度内の変更回数（上限 年4回）</h2>
@@ -28,7 +28,7 @@
             <div class="row small" style="align-items:center"><span class="in" style="min-height:24px;padding:2px 6px">2026-11-15</span><span class="btn sm">調べる</span></div>
             <div class="small" style="margin-top:4px">→ <b>第1版</b>（2026-04-01 発効）</div></div>
           <div class="box"><h2><span class="co">⑤</span>状態の意味</h2>
-            <div class="small">起票中 → 承認待ち → 発効待ち（承認済・発効日前）→ 発効中 → 終了（次の版の発効で自動）／差戻し（起票者へ戻す）／ロールバックは「前の版と同じ値の新しい版」を起票して承認する</div></div>
+            <div class="small">承認待ち（draft）→ 発効待ち（approved・発効日前）→ 発効中 → 終了（次の版の発効で自動）。取り下げ（withdrawn）＝起票者の起票取消・承認者の差戻し・発効前の取り下げ。ロールバックは発効中の版に対し「前の版と同じ値の新しい版」を起票して承認する</div></div>
         </div>
       </div>
     </main>

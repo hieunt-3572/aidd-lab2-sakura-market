@@ -9,7 +9,7 @@
     <main class="main">
       <div class="ph"><div><div class="id">SCR-501 / SCR-502</div><h1>日次照合・締め — 業務日 2026-12-17（木）</h1></div>
         <div class="acts"><span class="co">⑧</span><span class="btn">日次照合表 CSV（RPT-05）</span></div></div>
-      <div class="row small" style="margin-bottom:8px;align-items:center"><span class="co">①</span><b>業務日</b><span class="in" style="width:140px;min-height:24px;padding:2px 6px">2026-12-17</span><span class="btn sm">表示</span><span class="bd">営業中（未締め）</span><span class="muted">締めの目安：翌業務日 10:00 まで／日次帳票バッチは 11:00 までに完了</span></div>
+      <div class="row small" style="margin-bottom:8px;align-items:center"><span class="co">①</span><b>業務日</b><span class="in" style="width:140px;min-height:24px;padding:2px 6px">2026-12-17</span><span class="btn sm">表示</span><span class="bd">営業中（未締め）</span><span class="muted">翌業務日の 08:00–10:00 に前業務日を締める／会計 CSV は締めた日の 12:00 に送信</span></div>
       <div class="row">
         <div class="col">
           <div class="box"><h2><span class="co">②</span>集計（取消を除く）</h2>
@@ -25,7 +25,8 @@
           <div class="box"><h2><span class="co">③</span>締め前チェック</h2>
             <table class="t small"><tr><th>項目</th><th>結果</th><th>扱い</th></tr>
               <tr><td>確認待ちの取引</td><td class="nw">✔ 0件</td><td>1件以上で締め不可</td></tr>
-              <tr><td>端末の未送信データ（この業務日）</td><td class="nw">✔ 0件</td><td>1件以上で締め不可</td></tr>
+              <tr><td>端末の未送信データ（各端末の報告値）</td><td class="nw">✔ 0件</td><td>1件以上で締め不可</td></tr>
+              <tr><td>最終同期が15分を超えた端末</td><td class="nw">✔ 0台</td><td>警告。メモ入力で締め可</td></tr>
               <tr><td>同期データの競合（SCR-A07）</td><td class="nw">✔ 0件</td><td>1件以上で締め不可</td></tr>
               <tr class="hl"><td>取引数量と引渡しの差異</td><td class="nw"><b>⚠ 2件</b></td><td>警告。差異メモ入力で締め可</td></tr>
               <tr><td>訂正申請中</td><td class="nw">1件</td><td>締め可（締め後も申請で処理）</td></tr>
@@ -42,10 +43,11 @@
           <div class="small">締めた後は、この業務日の取引・ロット・引渡しを直接変更できません。以後の修正は訂正申請と承認で行います。</div>
           <div style="margin-top:6px"><span class="btn dng">2026-12-17 を締める</span>
           <span class="small muted">確認ダイアログ：「2026-12-17 を締めます。締め後は直接変更できません。よろしいですか？」</span></div></div></div>
-        <div class="col"><div class="box"><h2><span class="co">⑥</span>締め済み日の締め解除（承認制）</h2>
-          <div class="small">2026-12-16 締め済み（12-17 08:41 山口 美穂）</div>
-          <div class="row" style="margin-top:4px;align-items:center"><div class="in" style="flex:1;min-height:24px;padding:2px 6px">解除理由（必須）</div><span class="btn sm">締め解除を申請</span></div>
-          <div class="hint">申請者以外の照合部門長が承認すると解除。解除中の変更も監査ログに記録【要確認: Q10】</div></div></div>
+        <div class="col"><div class="box"><h2><span class="co">⑥</span>締め解除（会計 CSV 送信前だけ・承認制）</h2>
+          <div class="small">2026-12-16 締め済み（12-17 08:41 山口 美穂）／会計 CSV 送信済み（12-17 12:00）</div>
+          <div class="row" style="margin-top:4px;align-items:center"><div class="in ro" style="flex:1;min-height:24px;padding:2px 6px">解除理由（必須）</div><span class="btn sm dis">締め解除を申請</span></div>
+          <div class="errt">会計連携 CSV を送信済みのため締め解除できません。訂正申請を使ってください。</div>
+          <div class="hint">2026-12-17 を締めた場合、締め解除を申請できるのは CSV 送信予定の 12-18 12:00 まで。申請中は送信を止め、照合部門長（申請者以外）が承認すると解除【要確認: Q10・Q11】</div></div></div>
       </div>
       <div class="small"><span class="co">⑦</span>最近の業務日：12-17 営業中 ／ 12-16 締め済み ／ 12-15 締め済み ／ 12-14 締め済み ／ 12-12 締め済み（12-13 は休市）</div>
     </main>

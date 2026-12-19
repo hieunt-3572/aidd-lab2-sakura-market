@@ -12,7 +12,7 @@
 | B. 参加者・参加資格 | participants、participant_qualifications、qualification_status_history、participant_trade_limits、participant_payment_terms、participant_contacts、appi_requests | participants、participant_status_history |
 | C. カレンダー・マスタ | market_calendar、business_days、business_day_lock_events、items、consignors、reason_codes | business_days |
 | D. ロット・取引・訂正 | lots、lot_evaluations、lot_quantity_movements、trades、seri_results、eligibility_checks、correction_requests、correction_approvals、trade_adjustments | lots、lot_evaluations、trades、trade_corrections |
-| E. 引渡し・照合・入金 | deliveries、sync_conflicts、daily_reconciliations、disputes、payment_records、payment_allocations、payment_import_batches、attachments | deliveries、payments |
+| E. 引渡し・照合・入金 | deliveries、sync_conflicts、daily_reconciliations、reconciliation_gap_notes、disputes、payment_records、payment_allocations、payment_import_batches、attachments | deliveries、payments |
 | F. 規程・奨励金 | rule_versions、incentive_periods、incentive_runs、incentive_results、incentive_result_lines、incentive_adjustments | rule_versions、incentive_results |
 | G. 連携・運用・移行 | accounting_export_batches、accounting_export_lines、notifications、notification_settings、job_runs、migration_batches、legacy_id_map | （なし） |
 
@@ -61,6 +61,9 @@ erDiagram
     text token_hash
     device_status status
     uuid registered_by FK
+    int pending_ops_count
+    date pending_oldest_business_date
+    timestamptz last_sync_at
   }
   security_events {
     bigint id PK
@@ -183,6 +186,7 @@ erDiagram
   market_calendar ||--o| business_days : "開場日だけ業務日になる"
   business_days ||--o{ business_day_lock_events : "締め 締め解除"
   business_days ||--o| daily_reconciliations : "照合表"
+  business_days ||--o{ reconciliation_gap_notes : "差異メモ"
   items ||--o{ lots : "品目"
   consignors ||--o{ lots : "荷主 船"
   reason_codes ||--o{ deliveries : "例外理由"
@@ -246,7 +250,7 @@ erDiagram
   participant_qualifications ||--o{ trades : "buyer_qualification_id 根拠"
   trades ||--o| seri_results : "せり明細"
   participants ||--o{ eligibility_checks : "判定対象"
-  trades ||--o{ correction_requests : "訂正申請"
+  trades ||--o{ correction_requests : "訂正申請（target_type と target_id で参照、FK なし）"
   correction_requests ||--o{ correction_approvals : "段ごとの承認"
   correction_requests ||--o{ trade_adjustments : "反対仕訳 差分"
   trades ||--o{ trade_adjustments : "調整"

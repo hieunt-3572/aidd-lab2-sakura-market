@@ -35,7 +35,7 @@
 
 | ボタン | 活性条件 | 処理・API/RPC | 成功時 | 失敗時メッセージ |
 |---|---|---|---|---|
-| ⑦ 記録 | settlement | `POST /api/payments`（既存）→ RPC `record_payment(p_trade_id, p_paid_date)`。入金は追記のみ（`payments` に 1 行追加し、取引への充当を `payment_allocations` に記録） | 「入金を記録しました」、⑥ を更新 | 照合事務の権限がありません／確定済みの取引だけが入金の対象です／入金日は取引日から今日までの日付を入力してください |
+| ⑦ 記録 | settlement | `POST /api/payments`（既存）→ RPC `record_payment(p_participant_id, p_paid_date, p_amount, p_allocations)`。入金は追記のみ（`payment_records` に 1 行追加し、取引への配分を `payment_allocations` に記録。配分合計 ≤ 取引の実効金額） | 「入金を記録しました」、⑥ を更新 | 照合事務の権限がありません／確定済みの取引だけが入金の対象です／入金日は取引日から今日までの日付を入力してください |
 | ⑧ 一括記録 | settlement、1 件以上選択 | `POST /api/payments/bulk`（新規）→ 1 件ずつ `record_payment`。失敗行は残す | 「N 件の入金を記録しました」 | 同上（行ごと） |
 | ③ CSV 取込 | settlement | `POST /api/payments/import`（新規、プレビュー → 確定の 2 段階） | 「N 件を取り込みました（スキップ M 件）」 | CSV の形式が正しくありません（{行}行目） |
 | ⑨ 修正 → 申請 | settlement、修正理由 | `POST /api/payments/{id}/corrections`（新規）→ 照合責任者が承認。承認時は元の入金を取消す行と新しい入金の行を追加（上書きしない）。対象期間の奨励金が確定済みなら差額を次期に調整（SCR-603） | 「入金日の修正を申請しました」 | 修正理由を入力してください |

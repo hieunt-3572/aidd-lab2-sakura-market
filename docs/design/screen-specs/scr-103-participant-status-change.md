@@ -9,7 +9,8 @@
 | 遷移元 | SCR-102 詳細「状態を変更」 |
 | 遷移先 | SCR-102（閉じる）、SCR-403（影響プレビューのリンク） |
 | 関連機能 | F02-02 |
-| 対応ルート（LAB 2） | `/participants/[id]`（右カード）、`POST /api/participants/[id]/status` → RPC `change_participant_status` |
+| 対応ルート（LAB 2） | `/participants/[id]`（右カード） |
+| 本設計の API/RPC | `POST /api/qualifications/{qualificationId}/status` → RPC `change_qualification_status` |
 
 ## 1. 画面レイアウト
 
@@ -41,7 +42,9 @@
 | 有効 | 失効させる | 失効 | — |
 | 有効 | 有効期間を更新 | 有効（終了日変更） | ⑥ 必須 |
 | 一時停止 | 停止を解除 | 有効 | 卸売業者：市場運営の承認（③）／仲卸：条件付き（③）／**売買参加者：直接の解除不可 → 「再審査を開始」** |
+| 一時停止 | 再審査を開始 | 再審査中 | **売買参加者のみ**（承認の一時停止は解除ではなく再審査で戻す、FIG-004）。申請受付日を ⑦ に記載 |
 | 一時停止 | 失効させる | 失効 | — |
+| 有効・一時停止・再審査中 | 取消処分を記録 | 取消 | 開設者の取消処分（許可・承認の取消）。復帰の操作はなく、再参加は新しい資格として SCR-102 で登録。⑧ 必須【要確認: Q09】 |
 | 失効 | 再審査を開始 | 再審査中 | 申請受付日を ⑦ に記載 |
 | 再審査中 | 承認して有効化 | 有効 | ⑥⑧ 必須 |
 | 再審査中 | 不承認 | 失効 | — |
@@ -52,7 +55,7 @@
 
 | ボタン | 活性条件 | 処理・API/RPC | 成功時 | 失敗時メッセージ |
 |---|---|---|---|---|
-| ⑩ 変更して履歴に記録 | participant_admin、②⑦ と操作別の必須項目が入力済み | `POST /api/participants/{id}/status` → RPC `change_participant_status(p_id, p_action, p_effective_at, p_reason, p_valid_to, p_conditions, p_files)`（引数を拡張）。`participant_status_history` に追加 | 「状態を変更し、履歴に記録しました」。ダイアログを閉じ SCR-102 を再表示 | 参加者管理の権限がありません／変更理由を入力してください／参加者が見つかりません／状態が変わっていません／この操作は現在の状態では行えません |
+| ⑩ 変更して履歴に記録 | participant_admin、②⑦ と操作別の必須項目が入力済み | `POST /api/qualifications/{qualificationId}/status` → RPC `change_qualification_status(p_qualification_id, p_action, p_effective_at, p_reason, p_valid_to, p_conditions, p_files)`（引数を拡張）。`qualification_status_history` に追加（状態は参加者ではなく資格（市場登録・許可・承認・取引地点登録）の行ごとに持つ） | 「状態を変更し、履歴に記録しました」。ダイアログを閉じ SCR-102 を再表示 | 参加者管理の権限がありません／変更理由を入力してください／参加者が見つかりません／状態が変わっていません／この操作は現在の状態では行えません |
 
 ## 4. 画面状態
 
@@ -84,5 +87,7 @@
 | 1 | 変更 | プロトタイプは 4 状態から任意の状態を選べる（例：失効 → 有効も可能）。本設計は FIG-010 の遷移と区分別の解除規則だけを許可 |
 | 2 | 追加 | 解除条件の確認（③）、根拠書類（⑧）、発効日時と予約（④）、停止期間 終了予定（⑤） |
 | 3 | 追加 | 影響のプレビュー（⑨） |
-| 4 | 変更 | RPC `change_participant_status` の引数を「状態」から「操作」に変え、サーバーで遷移の妥当性を判定 |
+| 4 | 変更 | プロトタイプの RPC は変更後の「状態」を受け取る → 本設計の `change_qualification_status` は「操作」を受け取り、サーバーで遷移の妥当性を判定 |
 | 5 | 追加 | 確認ダイアログ |
+| 6 | 変更 | プロトタイプは状態を参加者の行（`participants.status`）に持ち、`change_participant_status(p_id, …)` で変えて `participant_status_history` に残す → 資格の行（`participant_qualifications.status`）ごとに `change_qualification_status` で変え、`qualification_status_history` に残す（D11） |
+| 7 | 追加 | 状態「取消」（`revoked`）と、一時停止中の売買参加者を再審査に回す遷移 |

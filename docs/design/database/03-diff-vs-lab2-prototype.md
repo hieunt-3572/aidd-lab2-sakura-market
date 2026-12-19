@@ -8,12 +8,12 @@
 | 対象 | 確認した内容 |
 |---|---|
 | `20261219000000_market_core_schema.sql` | テーブル13、列挙型10、索引3、CHECK・UNIQUE 制約 |
-| `20261219000100_market_rules_rls_and_rpc.sql` | 関数13、トリガー4＋監査トリガー11（動的作成）、RLS（参照12、書込み14）、列単位の権限 |
+| `20261219000100_market_rules_rls_and_rpc.sql` | 関数13、トリガー4＋監査トリガー11（動的作成）、RLS（参照12、書込み15）、列単位の権限 |
 | `20261219000200_market_operation_rpcs.sql` | 関数8、トリガー1、書込みポリシー10件の削除、列単位権限の付け直し |
-| `20261219000300_concurrency_and_correction_guards.sql` | 関数2の追加、6関数の置き換え（業務日ロック、検査の追加）、トリガー1 |
+| `20261219000300_concurrency_and_correction_guards.sql` | 関数2の追加（lock_trade_day、assign_rule_version_no）、7関数の置き換え（create_trade、cancel_trade、request_correction、decide_correction、create_lot、close_business_day、record_payment。業務日ロック、検査の追加）、トリガー1 |
 | `supabase/seed.sql` | 架空データ（作成者は null＝移行データ扱い、日曜以外を業務日、12/11 までを締め済み） |
 
-最終的に残る RLS の書込みポリシーは6件: `profiles_admin_update`、`participants_admin_insert`、`participants_admin_update`、`deliveries_insert`、`rule_versions_insert`（＋参照用 `audit_logs_read`）。それ以外の書込みは RPC か service role だけ。
+最終的に残る RLS の書込みポリシーは5件: `profiles_admin_update`、`participants_admin_insert`、`participants_admin_update`、`deliveries_insert`、`rule_versions_insert`（このほか参照用の `audit_logs_read`）。それ以外の書込みは RPC か service role だけ。
 
 ## 2. LAB 2 の実テーブルと本設計の対応
 
@@ -58,8 +58,8 @@ LAB 5: ○＝LAB 5 でタスク化する、△＝確認事項の回答後にタ�
 | D16 | 卸売業者ごとの参照範囲 | 全社内ロールが全データを参照（`using (true)`） | `staff_accounts.wholesaler_id` による RLS | 追加 | Q14 前提（最大3社で共用） | △ Q14 |
 | D17 | 業務日の決め方 | 東京の暦日（`tokyo_today()`）。RPC が任意の日付の業務日行を自動作成 | 02:00 起点の `current_business_date()`。業務日は市場カレンダーからバッチが作成し、RPC は作成しない | 変更 | B.4、Q15（ADR-011） | ○ |
 | D18 | 市場カレンダー | なし（seed は日曜以外を業務日に） | `market_calendar` | 追加 | 休市日（SCR-A03） | ○ |
-| D19 | 締め解除 | なし（締めは一方向） | `business_day_lock_events`、申請＋承認 | 追加 | ROLE-SETTLEMENT の高感度操作「締め解除」、F08-02 | △ Q10 |
-| D20 | close_business_day の前提 | 確認待ちの取引が0件か、だけ | ＋未解消の同期競合0件、日次照合表の作成済み。照合表を確定スナップショットにする | 変更 | FR-SETTLE-01/02 | ○ |
+| D19 | 締め解除 | なし（締めは一方向） | `business_day_lock_events`、申請＋承認。会計 CSV 送信前（締めた日の 12:00 まで）に限る | 追加 | ROLE-SETTLEMENT の高感度操作「締め解除」、F08-02 | △ Q10 |
+| D20 | close_business_day の前提 | 確認待ちの取引が0件か、だけ | ＋未解消の同期競合0件、端末が報告した送信待ち0件（`shared_devices.pending_ops_count`）、差異メモ入力済み（`reconciliation_gap_notes`）、日次照合表の作成済み。照合表を確定スナップショットにする | 変更 | FR-SETTLE-01/02 | ○ |
 | D21 | 取引の業務日 | 未来日でなければ過去の未締め日にも登録可 | 当日の業務日のみ。前業務日の未締め分は取引責任者の権限で理由必須 | 変更 | 締め前の照合を崩さないため | ○ |
 | D22 | lots.item / shipper / unit | 自由入力の文字列 | `items`・`consignors` マスタへの FK。単位は品目マスタ | 変更 | 業務キーの重複検出・帳票の集計（08-05、F15-02） | ○ |
 | D23 | lots の仮番号・冪等キー | なし | `temp_code`、`client_op_id`（UK）、端末・端末時刻 | 追加 | オフライン受付（NFR-AVL-02、ADR-008） | ○ |
@@ -72,7 +72,7 @@ LAB 5: ○＝LAB 5 でタスク化する、△＝確認事項の回答後にタ�
 | D30 | 参加資格の判定記録 | 判定結果は保存しない。TS に同じ判定の複製 | `eligibility_checks`。判定は SQL に一本化 | 追加 | FIG-014・BR-PERM-01 の証跡、二重管理の解消（ADR-003） | ○ |
 | D31 | 引渡しの資格再確認 | INSERT トリガー。判定日は東京の暦日 | RPC `record_delivery`、判定日は業務日、結果を記録 | 変更 | 同期の結果コードを返すため、業務日で揃えるため | ○ |
 | D32 | deliveries の業務日・オフライン列 | なし | `business_date`、`client_op_id`、`device_id`、`handed_over_at` | 追加 | 日次照合（FR-SETTLE-01）、ADR-008 | ○ |
-| D33 | 引渡しの例外理由・保留解除の状態 | 理由は自由記述の note。解除で status を done に戻す | `reason_codes`（不足・過剰・返品・一部取消）、証憑、`released` 状態 | 変更 | FR-DEL-03、解除と通常完了を区別 | ○ |
+| D33 | 引渡しの例外理由・保留解除の状態 | 理由は自由記述の note。解除で status を done に戻す | `reason_codes`（引渡し例外：不足・破損・過剰・返品。一部取消は理由ではなく訂正申請で行う処理）、証憑、`released` 状態 | 変更 | FR-DEL-03、解除と通常完了を区別 | ○ |
 | D34 | 取引単位の引渡し状態 | なし（画面で都度計算） | `trade_delivery_status_v`（待機中・引渡し中・完了・例外・保留） | 追加 | FR-DEL-01、BR-DEL-03 | ○ |
 | D35 | 同期競合 | なし | `sync_conflicts` | 追加 | F15-05、SCR-A07 | ○ |
 | D36 | payments | 取引1件に1行、金額は常に取引額。再登録は **入金日を上書き**（upsert）。訂正で取引額が変わっても入金額は古いまま | `payment_records`（追記のみ）＋`payment_allocations`＋取込バッチ | 変更 | 期日判定の根拠を上書きしない。部分入金・一括入金（Q02） | △ Q02 |
