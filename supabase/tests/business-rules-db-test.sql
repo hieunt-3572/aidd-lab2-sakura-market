@@ -116,13 +116,19 @@ set role authenticated;
 select pg_temp.expect_error($$select decide_correction((select correction_id from t_corr), true)$$, '申請者本人');
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
 select decide_correction((select correction_id from t_corr), true, '確認済');
-do $$ begin
-  if (select unit_price from trades where trade_code = 'T-20261105-0001') <> 1 then
-    raise exception 'approved correction not applied';
+do $$
+declare v trades;
+begin
+  select * into v from trades where trade_code = 'T-20261105-0001';
+  if v.unit_price = 1 then
+    raise exception 'approved correction overwrote the closed-day trade (FR-CORR-02)';
   end if;
-  if not exists (select 1 from audit_logs where table_name = 'trades' and action = 'UPDATE'
-                 and before_values ->> 'trade_code' = 'T-20261105-0001') then
-    raise exception 'correction not in audit log';
+  if effective_unit_price(v) <> 1 or effective_amount(v) <> round(v.quantity * 1) then
+    raise exception 'approved correction not reflected in the effective values';
+  end if;
+  if not exists (select 1 from audit_logs where table_name = 'trade_adjustments' and action = 'INSERT'
+                 and after_values ->> 'trade_id' = v.id::text) then
+    raise exception 'correction adjustment not in audit log';
   end if;
 end $$;
 
@@ -321,5 +327,111 @@ set role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
 select pg_temp.expect_error($$select create_trade('aitai', date '2026-12-05', (select id from lots where lot_code = 'L-20261205-001'),
   (select id from participants where code = 'M-01'), 1, 100)$$, '締め済み');
+
+-- 20. Corrections never overwrite the trade (FR-CORR-02): reversal + re-entry rows, effective values everywhere,
+--     and no bypass of the closed-day lock (BR-CLOSE-01).
+reset role;
+select set_config('app.controlled_correction', 'on', false);
+select pg_temp.expect_error($$update trades set amount = 1 where trade_code = 'T-20261105-0001'$$, '締め済み');
+select set_config('app.controlled_correction', '', false);
+select pg_temp.expect_error($$update trades set amount = 1 where lot_id = (select id from lots where lot_code = 'L-TEST-C')$$, '変更できません');
+select pg_temp.expect_error($$update trade_adjustments set amount_delta = 0$$, '変更・削除できません');
+select pg_temp.expect_error($$delete from trade_adjustments$$, '変更・削除できません');
+set role authenticated;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select pg_temp.expect_error($$select request_correction((select id from trades where lot_id = (select id from lots where lot_code = 'L-TEST-C')), 4, 100, '誤り')$$, '同じ値');
+select request_correction((select id from trades where lot_id = (select id from lots where lot_code = 'L-TEST-C')), 6, 120, '数量・単価誤り');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select decide_correction((select c.id from trade_corrections c join trades t on t.id = c.trade_id join lots l on l.id = t.lot_id
+  where l.lot_code = 'L-TEST-C' and c.status = 'pending'), true, '確認');
+do $$
+declare v trades;
+begin
+  select * into v from trades where lot_id = (select id from lots where lot_code = 'L-TEST-C');
+  if v.quantity <> 10 or v.unit_price <> 100 or v.amount <> 1000 then
+    raise exception 'original trade row was overwritten: % x % = %', v.quantity, v.unit_price, v.amount;
+  end if;
+  if effective_quantity(v) <> 6 or effective_unit_price(v) <> 120 or effective_amount(v) <> 720 then
+    raise exception 'effective values wrong: % x % = %', effective_quantity(v), effective_unit_price(v), effective_amount(v);
+  end if;
+  if (select count(*) from trade_adjustments where trade_id = v.id) <> 4
+     or (select sum(amount_delta) from trade_adjustments where trade_id = v.id) <> -280
+     or (select count(*) from trade_adjustments where trade_id = v.id and adjustment_type = 'reversal' and amount_delta >= 0) > 0
+     or exists (select 1 from trade_adjustments a join business_days d on d.business_date = a.posted_business_date
+                where a.trade_id = v.id and d.status = 'closed') then
+    raise exception 'adjustment rows wrong';
+  end if;
+  if (select available_qty from lots where lot_code = 'L-TEST-C') <> 4 then
+    raise exception 'lot quantity does not follow the effective trade quantity';
+  end if;
+end $$;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select pg_temp.expect_error($$insert into deliveries (trade_id, seq, quantity, status, recorded_by)
+  select id, 0, 7, 'done', auth.uid() from trades where lot_id = (select id from lots where lot_code = 'L-TEST-C')$$, '超えます');
+insert into deliveries (trade_id, seq, quantity, status, recorded_by)
+select id, 0, 6, 'done', auth.uid() from trades where lot_id = (select id from lots where lot_code = 'L-TEST-C');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c');
+select record_payment((select id from trades where lot_id = (select id from lots where lot_code = 'L-TEST-C')), date '2026-12-18');
+do $$ begin
+  if (select p.amount from payments p join trades t on t.id = p.trade_id join lots l on l.id = t.lot_id where l.lot_code = 'L-TEST-C') <> 720 then
+    raise exception 'payment does not use the effective amount';
+  end if;
+end $$;
+-- The daily limit (参加上限) counts effective amounts: after B-01's 200 trade is corrected to 100, a 120 trade fits
+-- under a limit of (effective total + 150); counted at the booked 200 it would not.
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+create temp table t_limit as select create_trade('aitai', date '2026-12-18', (select id from lots where lot_code = 'L-TEST-B'),
+  (select id from participants where code = 'B-01'), 2, 100) as trade_id;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select decide_trade((select trade_id from t_limit), true);
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select request_correction((select trade_id from t_limit), 1, 100, '数量誤り');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select decide_correction((select id from trade_corrections where trade_id = (select trade_id from t_limit)), true, '確認');
+reset role;
+update participants set daily_limit = (select sum(effective_amount(t)) from trades t
+  where t.buyer_id = (select id from participants where code = 'B-01') and t.business_date = date '2026-12-18' and t.status <> 'cancelled') + 150
+ where code = 'B-01';
+set role authenticated;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select create_trade('aitai', date '2026-12-18', (select id from lots where lot_code = 'L-TEST-B'), (select id from participants where code = 'B-01'), 1, 120);
+reset role; update participants set daily_limit = 3000000 where code = 'B-01'; set role authenticated;
+-- Cancelling a corrected trade gives back its effective quantity, not the original one.
+create temp table t_cancel as select (select available_qty from lots where lot_code = 'L-TEST-A') as before_qty,
+  create_trade('aitai', date '2026-12-18', (select id from lots where lot_code = 'L-TEST-A'), (select id from participants where code = 'R-01'), 2, 100) as trade_id;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select decide_trade((select trade_id from t_cancel), true);
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select request_correction((select trade_id from t_cancel), 1, 100, '数量誤り');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select decide_correction((select id from trade_corrections where trade_id = (select trade_id from t_cancel)), true, '確認');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select cancel_trade((select trade_id from t_cancel), '取引中止');
+do $$ begin
+  if (select available_qty from lots where lot_code = 'L-TEST-A') <> (select before_qty from t_cancel) then
+    raise exception 'cancel of a corrected trade did not restore the effective quantity';
+  end if;
+end $$;
+
+-- Correction values keep the stored precision: quantity to 0.1, unit price in whole yen.
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select pg_temp.expect_error($$select request_correction((select trade_id from t_limit), 1.25, 100, '誤り')$$, '小数第1位');
+select pg_temp.expect_error($$select request_correction((select trade_id from t_limit), 1, 100.5, '誤り')$$, '円単位');
+
+-- 21. Adjustments are never posted on a closed or missing business day; nobody writes them directly.
+reset role; set role authenticated;
+select pg_temp.expect_error($$insert into trade_adjustments (trade_id, correction_id, adjustment_type, quantity_delta, unit_price, amount_delta, posted_business_date)
+  select trade_id, id, 're_entry', 1, 1, 1, date '2026-12-18' from trade_corrections limit 1$$, 'permission denied');
+reset role;
+select pg_temp.expect_error($$insert into trade_adjustments (trade_id, correction_id, adjustment_type, quantity_delta, unit_price, amount_delta, posted_business_date)
+  select trade_id, id, 're_entry', 1, 1, 1, date '2026-11-05' from trade_corrections limit 1$$, '締め済み');
+select pg_temp.expect_error($$insert into trade_adjustments (trade_id, correction_id, adjustment_type, quantity_delta, unit_price, amount_delta, posted_business_date)
+  select trade_id, id, 're_entry', 1, 1, 1, date '2030-01-01' from trade_corrections limit 1$$, 'foreign key');
+set role authenticated;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select request_correction((select trade_id from t_limit), 1, 90, '単価誤り');
+reset role; update business_days set status = 'closed' where status = 'open'; set role authenticated;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+select pg_temp.expect_error($$select decide_correction((select id from trade_corrections where trade_id = (select trade_id from t_limit) and status = 'pending'), true, '確認')$$, '開いている業務日');
 
 \echo ALL DB RULE TESTS PASSED

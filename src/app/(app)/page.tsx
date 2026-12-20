@@ -10,7 +10,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const date = await resolveBusinessDate(supabase, sp.date);
 
   const [trades, pendingCorrections, holds, lots, day] = await Promise.all([
-    supabase.from("trades").select("deal_type, status, amount").eq("business_date", date),
+    supabase.from("trades").select("deal_type, status, amount:effective_amount").eq("business_date", date),
     supabase.from("trade_corrections").select("id", { count: "exact", head: true }).eq("status", "pending"),
     supabase.from("deliveries").select("id", { count: "exact", head: true }).eq("status", "hold"),
     supabase.from("lots").select("available_qty").eq("business_date", date),
@@ -23,8 +23,8 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const lotsOnSale = (lots.data ?? []).filter((l) => Number(l.available_qty) > 0).length;
 
   const tiles: [string, string, string][] = [
-    ["相対取引 金額", formatYen(sum("aitai")), `/trades?date=${date}`],
-    ["せり 金額", formatYen(sum("seri")), `/seri?date=${date}`],
+    ["相対取引 金額（訂正後）", formatYen(sum("aitai")), `/trades?date=${date}`],
+    ["せり 金額（訂正後）", formatYen(sum("seri")), `/seri?date=${date}`],
     ["承認待ちの取引", `${pending}件`, "/trades/approvals"],
     ["承認待ちの訂正", `${pendingCorrections.count ?? 0}件`, "/corrections"],
     ["保留中の引渡し", `${holds.count ?? 0}件`, "/deliveries/holds"],

@@ -21,7 +21,7 @@ export default async function RecordDeliveryPage({ params, searchParams }: PageP
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase
     .from("trades")
-    .select("id, trade_code, quantity, status, lot:lots(item, unit), buyer:participants!trades_buyer_id_fkey(*), deliveries(id, seq, quantity, status, note, recorded_at)")
+    .select("id, trade_code, quantity:effective_quantity, status, lot:lots(item, unit), buyer:participants!trades_buyer_id_fkey(*), deliveries(id, seq, quantity, status, note, recorded_at)")
     .eq("id", tradeId)
     .maybeSingle();
   if (!data) notFound();

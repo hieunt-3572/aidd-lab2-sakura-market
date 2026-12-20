@@ -14,6 +14,8 @@ erDiagram
   lots ||--o{ lot_evaluations : ""
   lots ||--o{ trades : ""
   trades ||--o{ trade_corrections : ""
+  trades ||--o{ trade_adjustments : "反対仕訳・再計上"
+  trade_corrections ||--o{ trade_adjustments : ""
   trades ||--o{ deliveries : "分割引渡し"
   trades ||--o| payments : ""
   rule_versions ||--o{ incentive_results : ""
@@ -26,8 +28,9 @@ erDiagram
 | `participant_status_history` | Lịch sử đổi trạng thái | Ghi qua hàm, bắt buộc lý do |
 | `business_days` | Ngày nghiệp vụ, mở/đã chốt | Ngày đã chốt khóa giao dịch (trigger) |
 | `lots`, `lot_evaluations` | Lô hàng và đánh giá độ tươi | `available_qty` chỉ đổi qua hàm giao dịch; đánh giá do người làm |
-| `trades` | 相対取引 và せり (`deal_type`) | Người duyệt ≠ người tạo (check constraint + hàm); 却下 → 取消 |
+| `trades` | 相対取引 và せり (`deal_type`) | Người duyệt ≠ người tạo (check constraint + hàm); 却下 → 取消. Số lượng, đơn giá, thành tiền ghi lúc tạo **không bao giờ bị sửa** (trigger); ngày đã chốt chỉ được đổi cờ `confirmed ↔ under_correction` |
 | `trade_corrections` | Đính chính sau khi xác nhận | Lưu `before_values`/`after_values`, người duyệt ≠ người xin |
+| `trade_adjustments` | Bút toán của đính chính đã duyệt (FR-CORR-02) | Mỗi lần duyệt sinh 1 dòng đảo (âm, giá trị đang hiệu lực) + 1 dòng ghi lại (giá trị mới), ghi vào ngày nghiệp vụ đang mở. Chỉ INSERT. Giá trị hiệu lực = `trades` + tổng dòng điều chỉnh, đọc qua hàm `effective_quantity / effective_unit_price / effective_amount` |
 | `deliveries` | Giao hàng nhiều lần | Không giao vượt số lượng; người mua mất tư cách → `hold` |
 | `payments` | Ngày thanh toán | Một giao dịch một lần thanh toán, đủ số tiền |
 | `rule_versions` | Phiên bản bảng tỷ lệ thưởng | Đã duyệt thì không sửa; chỉ áp dụng từ ngày mai trở đi |

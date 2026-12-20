@@ -79,8 +79,14 @@ loc=$(post trader /api/trades/$OLD/corrections _back=/trades/$OLD quantity=$(sql
 CORR=$(sql "select id from trade_corrections where trade_id='$OLD'")
 check "trader requests correction on closed day" '[[ -n $CORR ]]'
 loc=$(post manager /api/corrections/$CORR/decision _back=/corrections decision=approve note=確認)
-check "manager approves correction → applied" '[[ $(sql "select unit_price from trades where id='"'"'$OLD'"'"'") == 777 ]]'
-check "audit log keeps the old price" '[[ $(sql "select count(*) from audit_logs where table_name='"'"'trades'"'"' and record_id='"'"'$OLD'"'"' and before_values->>'"'"'unit_price'"'"' <> '"'"'777'"'"'") -ge 1 ]]'
+check "approved correction → effective price 777" '[[ $(sql "select effective_unit_price(t) from trades t where id='"'"'$OLD'"'"'") == 777 ]]'
+check "booked trade row is not overwritten (FR-CORR-02)" '[[ $(sql "select unit_price from trades where id='"'"'$OLD'"'"'") != 777 ]]'
+check "reversal + re-entry rows posted on an open day" '[[ $(sql "select count(*) from trade_adjustments a join business_days d on d.business_date=a.posted_business_date where a.trade_id='"'"'$OLD'"'"' and d.status='"'"'open'"'"'") == 2 ]]'
+code=$(get trader /trades/$OLD); check "trade detail shows the reversal and 777" 'grep -q "反対仕訳" $DIR/page.html && grep -q "777" $DIR/page.html'
+check "paid trade shows the gap to the corrected amount" 'grep -q "訂正後との差額" $DIR/page.html'
+POSTED=$(sql "select distinct posted_business_date from trade_adjustments where trade_id='$OLD'")
+code=$(get manager /settlement?date=2026-11-05); check "closed day settlement unchanged (no adjustment)" 'grep -q "（0件の取引）" $DIR/page.html'
+code=$(get manager "/settlement?date=$POSTED"); check "posting day settlement shows the adjustment" 'grep -q "（1件の取引）" $DIR/page.html'
 
 # 6. Role-gated reads and writes
 code=$(get trader /audit); check "trader sees no audit rows (RLS)" '! grep -q "font-mono text-xs\">trades" $DIR/page.html'

@@ -11,7 +11,7 @@ import { monthRange, resolvePeriod } from "@/lib/format/month-range";
 type Row = {
   id: string; trade_code: string; business_date: string; amount: number;
   buyer: { code: string; name: string; payment_terms_days: number } | null;
-  payments: { paid_date: string } | null;
+  payments: { paid_date: string; amount: number } | null;
 };
 
 export default async function PaymentsPage({ searchParams }: PageProps<"/payments">) {
@@ -24,7 +24,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/payment
   const { from, to } = monthRange(period);
   const { data } = await supabase
     .from("trades")
-    .select("id, trade_code, business_date, amount, buyer:participants!trades_buyer_id_fkey(code, name, payment_terms_days), payments(paid_date)")
+    .select("id, trade_code, business_date, amount:effective_amount, buyer:participants!trades_buyer_id_fkey(code, name, payment_terms_days), payments(paid_date, amount)")
     .eq("status", "confirmed").gte("business_date", from).lte("business_date", to)
     .order("business_date").order("trade_code");
   const rows = ((data ?? []) as unknown as Row[]).filter((t) => !unpaidOnly || !t.payments);
@@ -52,7 +52,12 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/payment
               <td className="font-mono"><TextLink href={`/trades/${t.id}`}>{t.trade_code}</TextLink></td>
               <td>{t.business_date}</td>
               <td>{t.buyer?.code} {t.buyer?.name}</td>
-              <td className="text-right">{formatYen(t.amount)}</td>
+              <td className="text-right">
+                {formatYen(t.amount)}
+                {t.payments && Number(t.payments.amount) !== Number(t.amount) && (
+                  <div className="text-xs text-amber-700">{`入金 ${formatYen(t.payments.amount)}（訂正後との差額 ${formatYen(Number(t.amount) - Number(t.payments.amount))}）`}</div>
+                )}
+              </td>
               <td>{due}</td>
               <td>{paid ?? "—"}</td>
               <td>{late ? <Badge tone="red">遅延</Badge> : paid ? <Badge tone="green">期日内</Badge> : <Badge>未入金</Badge>}</td>

@@ -22,6 +22,8 @@ Mọi lỗi đều được phát hiện bằng test hoặc bằng cách đọc 
 | 15 | Lưu 完納奨励金 ngay khi hết tháng → người mua còn trong hạn thanh toán bị ghi 0 như kết quả cuối | Review độc lập | Chỉ cho lưu khi mọi giao dịch chưa trả đã quá hạn và không còn giao dịch đang đính chính |
 | 16 | Lỗi DB thô (tên constraint, thông điệp RLS) hiện thẳng cho người dùng | Review độc lập | Chỉ hiện thông điệp nghiệp vụ do hàm SQL đưa ra; lỗi khác đổi thành câu chung, ghi log phía server |
 | 17 | Hiển thị 税係数 bằng `tax_factor * 100` → `110.00000000000001/100` do sai số dấu phẩy động | Kiểm thử trên trình duyệt (TC09) | Thêm `formatTaxFactor` làm tròn khi hiển thị, có unit test |
+| 18 | Duyệt đính chính **ghi đè** số lượng, đơn giá, thành tiền trên `trades` (vi phạm FR-CORR-02: bản ghi gốc phải giữ nguyên); trigger ngày đã chốt có cửa sau qua biến phiên `app.controlled_correction` | Đối chiếu RFP khi làm thiết kế LAB 4 (điểm lệch D01, D02) | Thêm bảng `trade_adjustments`: mỗi lần duyệt sinh 1 dòng đảo + 1 dòng ghi lại; `trades` không sửa được nữa; mọi màn hình, giao hàng, thanh toán, 参加上限 đọc giá trị hiệu lực; bỏ cửa sau. Test viết trước và fail trên code cũ; 5 lần cố tình đưa về logic cũ đều bị test bắt |
+| 19 | Bản sửa số 18 vẫn có lỗi: bút toán có thể ghi vào ngày đã chốt hoặc ngày không tồn tại; màn hình đối soát cộng hai lần đính chính của giao dịch đã hủy; thứ tự dòng điều chỉnh dựa vào giờ tạo | Review độc lập lần 3 (7,5/10) | Khóa ngày ghi sổ bằng FK + trigger + cùng khóa với thao tác chốt ngày; không có ngày mở thì không cho duyệt; tách phần tổng hợp đối soát ra hàm có unit test; thêm cột thứ tự; gộp 2 migration thành 1. Thử chặn đính chính giao dịch đã thanh toán nhưng bỏ vì làm hỏng demo (dữ liệu tháng 11 đều đã thanh toán) → thay bằng hiển thị chênh lệch |
 
 ## Phần tôi (PL) tự review
 
@@ -35,6 +37,7 @@ Mọi lỗi đều được phát hiện bằng test hoặc bằng cách đọc 
 | Cho phép AI tạo mật khẩu DB ngẫu nhiên và lấy key bằng CLI | Đây là project luyện tập. Cách này còn an toàn hơn copy tay, vì key không đi qua chat |
 | Bắt buộc review độc lập trước khi public, và sửa hết lỗi review tìm ra trước khi deploy | Code động tới đăng nhập, phân quyền và migration, nếu public mà có lỗ hổng thì người lạ đọc được toàn bộ dữ liệu (lỗi số 11) |
 | Kiểm thử trên trình duyệt chạy ở localhost (trừ TC01) | Extension không nhập mật khẩu trên tên miền thật. Chạy local còn giữ dữ liệu demo trên production sạch cho reviewer |
+| Sửa luôn lỗi ghi đè khi đính chính (D01) trước khi nộp LAB 2, không để sang LAB 5 | Đây là yêu cầu kế toán cốt lõi của RFP (FR-CORR-02), reviewer sẽ đối chiếu. Để prototype ghi đè thì phần demo đính chính đang minh họa sai đúng chỗ khách quan tâm nhất |
 
 ### 2. Giả định nghiệp vụ tôi chấp nhận cho prototype, cần khách xác nhận
 
@@ -49,4 +52,4 @@ Mọi lỗi đều được phát hiện bằng test hoặc bằng cách đọc 
 - **AI tự review chưa đủ.** Lỗi 10–16 (open redirect, tự đăng ký đọc được dữ liệu, tranh chấp khi 2 giao dịch cùng lúc) chỉ được tìm ra khi giao cho một agent review độc lập không biết quá trình làm. Lần sau tôi sẽ cho review độc lập ngay sau khi xong schema và phân quyền, không đợi đến cuối.
 - **Test trên trình duyệt vẫn bắt được lỗi mà test tự động bỏ sót** (lỗi số 17, hiển thị thuế). Unit test kiểm tra số tiền đúng nhưng không kiểm tra chữ hiển thị.
 - **AI hay viết test sai trước khi viết code sai** (lỗi số 9, test kỳ vọng sai cách RLS hoạt động). Khi test đỏ, phải đọc kỹ xem test sai hay code sai, không sửa test cho xanh.
-- **Giới hạn của tôi:** tôi chưa tự đọc từng dòng SQL. Độ tin cậy dựa vào 3 lớp: 19 nhóm test luật ở DB, 2 vòng review độc lập, và 10 TC trên trình duyệt. Phần tôi tự kiểm tra là luồng nghiệp vụ trên màn hình và các giả định ở mục 2.
+- **Giới hạn của tôi:** tôi chưa tự đọc từng dòng SQL. Độ tin cậy dựa vào 3 lớp: 21 nhóm test luật ở DB, 2 vòng review độc lập, và 10 TC trên trình duyệt. Phần tôi tự kiểm tra là luồng nghiệp vụ trên màn hình và các giả định ở mục 2.

@@ -14,7 +14,7 @@ export default async function LotDetailPage({ params, searchParams }: PageProps<
   if (!lot) notFound();
   const [evaluations, trades] = await Promise.all([
     supabase.from("lot_evaluations").select("*, profiles(display_name)").eq("lot_id", id).order("evaluated_at", { ascending: false }),
-    supabase.from("trades").select("id, trade_code, deal_type, quantity, unit_price, amount, status, buyer:participants!trades_buyer_id_fkey(name)")
+    supabase.from("trades").select("id, trade_code, deal_type, quantity:effective_quantity, unit_price:effective_unit_price, amount:effective_amount, status, buyer:participants!trades_buyer_id_fkey(name)")
       .eq("lot_id", id).order("trade_code"),
   ]);
   const back = `/lots/${id}`;

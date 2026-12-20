@@ -8,7 +8,8 @@ export type TradeListRow = {
 };
 
 const TRADE_LIST_SELECT =
-  "id, trade_code, business_date, deal_type, quantity, unit_price, amount, status, created_at, " +
+  "id, trade_code, business_date, deal_type, quantity:effective_quantity, unit_price:effective_unit_price, " +
+  "amount:effective_amount, status, created_at, " +
   "lot:lots(lot_code, item, unit), buyer:participants!trades_buyer_id_fkey(code, name)";
 
 export async function listTrades(

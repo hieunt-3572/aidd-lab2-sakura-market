@@ -4,12 +4,13 @@ import { Card, DataTable, PageHeader, StatusBadge, TextLink } from "@/components
 import { hasRole, requireUser } from "@/lib/auth/current-user";
 import { DEAL_TYPE_LABEL } from "@/lib/domain/market-labels";
 import { resolveBusinessDate } from "@/lib/data/market-lookups";
+import { summarizeSettlementDay, type PostedAdjustment } from "@/lib/domain/settlement-day-summary";
 import { formatQty, formatYen } from "@/lib/format/format-japanese-values";
 import { createSupabaseServerClient } from "@/lib/supabase/server-client";
 
 type TradeRow = {
-  id: string; trade_code: string; deal_type: string; status: string; quantity: number; amount: number;
-  lot: { unit: string } | null; deliveries: { quantity: number; status: string }[];
+  id: string; trade_code: string; deal_type: string; status: string; quantity: number;
+  booked_amount: number; lot: { unit: string } | null; deliveries: { quantity: number; status: string }[];
 };
 
 const DAY_LABEL = { open: "営業中", closed: "締め済み" };
@@ -19,8 +20,11 @@ export default async function SettlementPage({ searchParams }: PageProps<"/settl
   const user = await requireUser();
   const supabase = await createSupabaseServerClient();
   const date = await resolveBusinessDate(supabase, sp.date);
-  const [{ data }, { data: day }, { data: recentDays }] = await Promise.all([
-    supabase.from("trades").select("id, trade_code, deal_type, status, quantity, amount, lot:lots(unit), deliveries(quantity, status)").eq("business_date", date),
+  const [{ data }, { data: posted }, { data: day }, { data: recentDays }] = await Promise.all([
+    supabase.from("trades").select(
+      "id, trade_code, deal_type, status, quantity:effective_quantity, booked_amount:amount, lot:lots(unit), deliveries(quantity, status)",
+    ).eq("business_date", date),
+    supabase.from("trade_adjustments").select("amount_delta, trade:trades(trade_code, deal_type, status)").eq("posted_business_date", date),
     supabase.from("business_days").select("status, closed_at").eq("business_date", date).maybeSingle(),
     supabase.from("business_days").select("business_date, status").order("business_date", { ascending: false }).limit(12),
   ]);
@@ -28,7 +32,7 @@ export default async function SettlementPage({ searchParams }: PageProps<"/settl
   const live = trades.filter((t) => t.status !== "cancelled");
   const pending = live.filter((t) => t.status === "pending").length;
   const underCorrection = live.filter((t) => t.status === "under_correction").length;
-  const byType = (type: string) => live.filter((t) => t.deal_type === type);
+  const { byType, correctedTradeCount } = summarizeSettlementDay(trades, (posted ?? []) as unknown as PostedAdjustment[]);
   const gaps = live.filter((t) => t.status === "confirmed").map((t) => {
     const done = t.deliveries.filter((d) => d.status === "done").reduce((s, d) => s + Number(d.quantity), 0);
     const held = t.deliveries.filter((d) => d.status === "hold").reduce((s, d) => s + Number(d.quantity), 0);
@@ -47,15 +51,20 @@ export default async function SettlementPage({ searchParams }: PageProps<"/settl
       </form>
       <div className="grid gap-5 lg:grid-cols-2">
         <Card title="取引の集計（取消を除く）">
-          <DataTable head={["種別", "件数", "金額（税抜）"]}>
-            {["aitai", "seri"].map((type) => (
+          <DataTable head={["種別", "件数", "当日計上", "訂正調整", "合計（税抜）"]}>
+            {(["aitai", "seri"] as const).map((type) => (
               <tr key={type}>
                 <td>{DEAL_TYPE_LABEL[type]}</td>
-                <td className="text-right">{byType(type).length}件</td>
-                <td className="text-right">{formatYen(byType(type).reduce((s, t) => s + Number(t.amount), 0))}</td>
+                <td className="text-right">{byType[type].count}件</td>
+                <td className="text-right">{formatYen(byType[type].booked)}</td>
+                <td className="text-right">{byType[type].adjustment ? formatYen(byType[type].adjustment) : "—"}</td>
+                <td className="text-right font-medium">{formatYen(byType[type].total)}</td>
               </tr>
             ))}
           </DataTable>
+          <p className="mt-2 text-xs text-slate-500">
+            {`訂正調整 = この業務日に承認された訂正の反対仕訳と再計上（${correctedTradeCount}件の取引）。元の業務日の集計は変わりません。`}
+          </p>
           <p className="mt-2 text-sm">確認待ち: <b>{pending}件</b> ／ 訂正申請中: <b>{underCorrection}件</b></p>
         </Card>
         <Card title="締め処理">

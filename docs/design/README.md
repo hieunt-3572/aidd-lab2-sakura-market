@@ -28,7 +28,7 @@ Bộ thiết kế là đầu vào của LAB 5: mỗi task trên [GitHub Project]
 - Mermaid chưa được render thử bằng công cụ, mới chỉ kiểm cú pháp bằng script. Cần xem lại trên GitHub.
 
 ## ⚠️ Quyết định cần bạn (PL) xác nhận
-1. **Prototype LAB 2 vi phạm FR-CORR-02.** Khi duyệt đính chính, `decide_correction` ghi đè số lượng, đơn giá và thành tiền trên `trades`. RFP yêu cầu giữ nguyên bản gốc và sinh bản ghi đảo/chênh lệch. Thiết kế đã sửa (D01, ADR-005). Bạn quyết định: sửa luôn prototype trước khi nộp LAB 2, hay ghi vào danh sách điểm lệch và để LAB 5 xử lý.
+1. ✅ **Đã sửa ngày 20/12/2026 theo quyết định của PL** (xem [database/03-diff-vs-lab2-prototype.md](database/03-diff-vs-lab2-prototype.md) cuối file). Nội dung gốc: **Prototype LAB 2 vi phạm FR-CORR-02.** Khi duyệt đính chính, `decide_correction` ghi đè số lượng, đơn giá và thành tiền trên `trades`. RFP yêu cầu giữ nguyên bản gốc và sinh bản ghi đảo/chênh lệch. Thiết kế đã sửa (D01, ADR-005). Bạn quyết định: sửa luôn prototype trước khi nộp LAB 2, hay ghi vào danh sách điểm lệch và để LAB 5 xử lý.
 2. **Production không dùng Vercel + Supabase** mà dùng container + PostgreSQL managed trên cloud vùng Nhật, đúng như LAB 1 đã hứa (ADR-001). Supabase/Vercel chỉ dùng cho demo đến G2. Thông tin về giới hạn gói Supabase/Vercel lấy từ tài liệu công khai, cần kiểm lại trước khi ký hợp đồng.
 3. **Người duyệt đính chính cấp 1 là 照合責任者**, khác giả định Q10 đã gửi khách ở LAB 1 (照合事務). Lý do: 照合事務 là người nhập dữ liệu cần đính chính. Phải nói lại với khách khi hỏi lại Q10.
 4. **Gỡ chốt ngày** chỉ được làm trước khi gửi CSV kế toán. CSV tạo lúc chốt nhưng gửi lúc 12:00 (giờ do AI tự đặt, phụ thuộc Q10/Q11).

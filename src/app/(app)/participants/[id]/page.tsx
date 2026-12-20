@@ -17,7 +17,7 @@ export default async function ParticipantDetailPage({ params, searchParams }: Pa
   const p = data as ParticipantRow;
   const [history, trades] = await Promise.all([
     supabase.from("participant_status_history").select("*, profiles(display_name)").eq("participant_id", id).order("changed_at", { ascending: false }),
-    supabase.from("trades").select("id, trade_code, business_date, deal_type, amount, status")
+    supabase.from("trades").select("id, trade_code, business_date, deal_type, amount:effective_amount, status")
       .or(`buyer_id.eq.${id},seller_id.eq.${id}`).order("business_date", { ascending: false }).limit(10),
   ]);
   const today = todayInTokyo();

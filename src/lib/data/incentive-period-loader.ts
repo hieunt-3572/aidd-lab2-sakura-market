@@ -8,7 +8,7 @@ export type RuleVersionRow = {
   status: string; note: string | null;
 };
 
-const TRADE_SELECT = "business_date, amount, trade_code, id, buyer:participants!trades_buyer_id_fkey(id, code, name, payment_terms_days), payments(paid_date)";
+const TRADE_SELECT = "business_date, amount:effective_amount, trade_code, id, buyer:participants!trades_buyer_id_fkey(id, code, name, payment_terms_days), payments(paid_date)";
 
 /** Trades and the rule version that applies to a period (the version effective on the period's last day). */
 export async function loadIncentivePeriod(supabase: SupabaseClient, period: string, asOfDate: string, buyerId?: string) {

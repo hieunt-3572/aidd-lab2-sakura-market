@@ -17,7 +17,7 @@ export default async function DeliveriesPage({ searchParams }: PageProps<"/deliv
   const date = await resolveBusinessDate(supabase, sp.date);
   const { data } = await supabase
     .from("trades")
-    .select("id, trade_code, quantity, lot:lots(item, unit), buyer:participants!trades_buyer_id_fkey(code, name), deliveries(quantity, status)")
+    .select("id, trade_code, quantity:effective_quantity, lot:lots(item, unit), buyer:participants!trades_buyer_id_fkey(code, name), deliveries(quantity, status)")
     .eq("business_date", date)
     .eq("status", "confirmed")
     .order("trade_code");
