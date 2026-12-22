@@ -6,10 +6,16 @@ Prototype hệ thống quản lý giao dịch cho chợ đầu mối thủy sả
 - Next.js 16 (App Router) + Supabase (Auth, Postgres, RLS) + Vercel
 - Giao diện bằng tiếng Nhật (người dùng là nhân viên chợ Nhật). Tài liệu repo bằng tiếng Việt.
 - URL demo: https://aidd-lab2-sakura-market.vercel.app
+- Project Supabase: https://supabase.com/dashboard/project/bpplakfuuqwlnpghccul (region Tokyo, gói Free; chỉ thành viên project mở được dashboard)
+- Tài liệu nộp LAB 2: [phạm vi và danh sách mock](docs/scope-and-mock-list.md) · [Quick Report](docs/quick-report.md) · [nhật ký sửa output AI](docs/ai-fix-log.md) · [kịch bản test trên trình duyệt](docs/browser-test-scenario.md)
+
+> **App báo lỗi kết nối DB (đăng nhập lỗi, trang trắng, lỗi 500)?** Project Supabase gói Free tự tạm dừng sau khoảng 7 ngày không có truy cập. Chủ project mở link Project Supabase ở trên, bấm **Resume project**, chờ vài phút rồi tải lại trang. Reviewer gặp lỗi này thì nhắn tác giả để resume.
 
 ## Tài khoản demo
 
 Mật khẩu chung: `Sakura-Demo-2026`
+
+Các tài khoản này được giữ nguyên tới hết LAB 6 để reviewer dùng.
 
 | Email | Vai trò | Dùng để thử |
 |---|---|---|
