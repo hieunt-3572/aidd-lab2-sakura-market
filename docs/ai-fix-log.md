@@ -33,7 +33,7 @@ Mọi lỗi đều được phát hiện bằng test hoặc bằng cách đọc 
 |---|---|
 | Phạm vi khoảng 25 màn hình (30/44 màn hình LAB 1), bỏ 14 màn hình như PIN, offline, thông báo, xuất kế toán | Trong 10 giờ, ưu tiên các luồng chứa bẫy nghiệp vụ (許可/承認, 参加上限, chốt ngày, 完納奨励金). Các phần bỏ ra phụ thuộc câu hỏi khách chưa trả lời (Q11, Q12, Q13) |
 | Không dùng lại bài LAB 2 của thành viên khác dù cùng đề A | Prototype phải dựng từ danh sách màn hình LAB 1 của chính tôi, và LAB 4 phải đối chiếu với schema tôi tạo |
-| Repo public lúc đầu, sau đó chuyển sang private | Lúc public, repo chỉ có dữ liệu hư cấu và đã quét để chắc không có key hay mật khẩu. Chuyển private để giới hạn người xem code; reviewer được mời làm collaborator |
+| Repo để public trong thời gian chấm (có lúc chuyển private rồi mở lại) | Repo chỉ có dữ liệu hư cấu và đã quét để chắc không có key hay mật khẩu. Không biết trước tài khoản GitHub của reviewer nên để public cho reviewer mở được; chấm xong có thể chuyển lại private |
 | Cho phép AI tạo mật khẩu DB ngẫu nhiên và lấy key bằng CLI | Đây là project luyện tập. Cách này còn an toàn hơn copy tay, vì key không đi qua chat |
 | Bắt buộc review độc lập trước khi public, và sửa hết lỗi review tìm ra trước khi deploy | Code động tới đăng nhập, phân quyền và migration, nếu public mà có lỗ hổng thì người lạ đọc được toàn bộ dữ liệu (lỗi số 11) |
 | Kiểm thử trên trình duyệt chạy ở localhost (trừ TC01) | Extension không nhập mật khẩu trên tên miền thật. Chạy local còn giữ dữ liệu demo trên production sạch cho reviewer |
